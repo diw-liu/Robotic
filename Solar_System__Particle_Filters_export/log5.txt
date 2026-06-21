@@ -1,0 +1,1518 @@
+====================
+Tests for Part A:
+
+Step: 1 Actual (0.5671 AU, 0.7339 AU)  Predicted: (0.1388 AU, 0.0133 AU)
+  Difference = 0.8383 AU
+  Gravity Magnitude=3.97469418422495e-06
+1000 Particles, Min dist: 0.1814 AU, Avg dist: 3.1771 AU, Max Dist: 6.5637 AU
+
+Step: 2 Actual (0.4690 AU, 0.7998 AU)  Predicted: (0.1082 AU, 0.0291 AU)
+  Difference = 0.8510 AU
+  Gravity Magnitude=3.484625943216628e-06
+1000 Particles, Min dist: 0.3179 AU, Avg dist: 3.2257 AU, Max Dist: 6.6468 AU
+
+Step: 3 Actual (0.3632 AU, 0.8528 AU)  Predicted: (0.1830 AU, 0.1588 AU)
+  Difference = 0.7170 AU
+  Gravity Magnitude=2.9797156829619503e-06
+1000 Particles, Min dist: 0.1420 AU, Avg dist: 3.1567 AU, Max Dist: 6.7106 AU
+
+Step: 4 Actual (0.2516 AU, 0.8918 AU)  Predicted: (0.4321 AU, 0.0493 AU)
+  Difference = 0.8617 AU
+  Gravity Magnitude=2.559307187869305e-06
+1000 Particles, Min dist: 0.0497 AU, Avg dist: 3.2793 AU, Max Dist: 6.7553 AU
+
+Step: 5 Actual (0.1358 AU, 0.9164 AU)  Predicted: (0.2472 AU, -0.0686 AU)
+  Difference = 0.9912 AU
+  Gravity Magnitude=2.3562768805355995e-06
+1000 Particles, Min dist: 0.0524 AU, Avg dist: 3.3262 AU, Max Dist: 6.7793 AU
+
+Step: 6 Actual (0.0178 AU, 0.9259 AU)  Predicted: (0.4125 AU, -0.0070 AU)
+  Difference = 1.0130 AU
+  Gravity Magnitude=2.451406178808479e-06
+1000 Particles, Min dist: 0.1365 AU, Avg dist: 3.3091 AU, Max Dist: 6.7833 AU
+
+Step: 7 Actual (-0.1005 AU, 0.9204 AU)  Predicted: (0.2840 AU, -0.0211 AU)
+  Difference = 1.0170 AU
+  Gravity Magnitude=2.7873597564291606e-06
+1000 Particles, Min dist: 0.1476 AU, Avg dist: 3.3531 AU, Max Dist: 6.7677 AU
+
+Step: 8 Actual (-0.2171 AU, 0.8999 AU)  Predicted: (0.1998 AU, 0.0941 AU)
+  Difference = 0.9073 AU
+  Gravity Magnitude=3.2402304773373743e-06
+1000 Particles, Min dist: 0.0847 AU, Avg dist: 3.2946 AU, Max Dist: 6.7736 AU
+
+Step: 9 Actual (-0.3302 AU, 0.8647 AU)  Predicted: (0.2019 AU, -0.0235 AU)
+  Difference = 1.0354 AU
+  Gravity Magnitude=3.7168778302272977e-06
+1000 Particles, Min dist: 0.0574 AU, Avg dist: 3.4261 AU, Max Dist: 6.9218 AU
+
+Step: 10 Actual (-0.4379 AU, 0.8153 AU)  Predicted: (0.2237 AU, 0.0121 AU)
+  Difference = 1.0406 AU
+  Gravity Magnitude=4.169057930408432e-06
+1000 Particles, Min dist: 0.1455 AU, Avg dist: 3.4161 AU, Max Dist: 7.0044 AU
+
+Step: 11 Actual (-0.5384 AU, 0.7526 AU)  Predicted: (0.1624 AU, -0.0348 AU)
+  Difference = 1.0542 AU
+  Gravity Magnitude=4.5771549092337944e-06
+1000 Particles, Min dist: 0.1223 AU, Avg dist: 3.3982 AU, Max Dist: 7.1620 AU
+
+Step: 12 Actual (-0.6302 AU, 0.6777 AU)  Predicted: (0.2352 AU, 0.0953 AU)
+  Difference = 1.0431 AU
+  Gravity Magnitude=4.936482475707531e-06
+1000 Particles, Min dist: 0.0144 AU, Avg dist: 3.4431 AU, Max Dist: 7.2523 AU
+
+Step: 13 Actual (-0.7116 AU, 0.5916 AU)  Predicted: (0.1308 AU, 0.0529 AU)
+  Difference = 0.9999 AU
+  Gravity Magnitude=5.249372440304892e-06
+1000 Particles, Min dist: 0.1885 AU, Avg dist: 3.4097 AU, Max Dist: 7.2793 AU
+
+Step: 14 Actual (-0.7814 AU, 0.4959 AU)  Predicted: (0.1821 AU, -0.1225 AU)
+  Difference = 1.1449 AU
+  Gravity Magnitude=5.520987681564555e-06
+1000 Particles, Min dist: 0.1464 AU, Avg dist: 3.5093 AU, Max Dist: 7.3705 AU
+
+Step: 15 Actual (-0.8384 AU, 0.3920 AU)  Predicted: (0.1146 AU, 0.0508 AU)
+  Difference = 1.0122 AU
+  Gravity Magnitude=5.757208733273144e-06
+1000 Particles, Min dist: 0.1835 AU, Avg dist: 3.5146 AU, Max Dist: 7.3967 AU
+
+Step: 16 Actual (-0.8817 AU, 0.2818 AU)  Predicted: (0.1985 AU, 0.0161 AU)
+  Difference = 1.1124 AU
+  Gravity Magnitude=5.963633376706782e-06
+1000 Particles, Min dist: 0.0867 AU, Avg dist: 3.5054 AU, Max Dist: 7.4107 AU
+
+Step: 17 Actual (-0.9106 AU, 0.1669 AU)  Predicted: (0.1521 AU, 0.0858 AU)
+  Difference = 1.0658 AU
+  Gravity Magnitude=6.145155685492038e-06
+1000 Particles, Min dist: 0.1262 AU, Avg dist: 3.4328 AU, Max Dist: 7.4403 AU
+
+Step: 18 Actual (-0.9247 AU, 0.0493 AU)  Predicted: (0.1233 AU, -0.0076 AU)
+  Difference = 1.0495 AU
+  Gravity Magnitude=6.305832395086445e-06
+1000 Particles, Min dist: 0.1555 AU, Avg dist: 3.5001 AU, Max Dist: 7.4005 AU
+
+Step: 19 Actual (-0.9237 AU, -0.0691 AU)  Predicted: (0.1423 AU, -0.0958 AU)
+  Difference = 1.0663 AU
+  Gravity Magnitude=6.448879343065163e-06
+1000 Particles, Min dist: 0.1972 AU, Avg dist: 3.5641 AU, Max Dist: 7.7009 AU
+
+Step: 20 Actual (-0.9076 AU, -0.1863 AU)  Predicted: (0.0893 AU, 0.0193 AU)
+  Difference = 1.0178 AU
+  Gravity Magnitude=6.576715183738123e-06
+1000 Particles, Min dist: 0.1473 AU, Avg dist: 3.5379 AU, Max Dist: 7.8026 AU
+
+Step: 21 Actual (-0.8767 AU, -0.3005 AU)  Predicted: (0.2162 AU, 0.0732 AU)
+  Difference = 1.1551 AU
+  Gravity Magnitude=6.691009866223626e-06
+1000 Particles, Min dist: 0.2158 AU, Avg dist: 3.5311 AU, Max Dist: 7.8813 AU
+
+Step: 22 Actual (-0.8315 AU, -0.4099 AU)  Predicted: (0.0253 AU, -0.0952 AU)
+  Difference = 0.9128 AU
+  Gravity Magnitude=6.7927165864456385e-06
+1000 Particles, Min dist: 0.1942 AU, Avg dist: 3.4841 AU, Max Dist: 7.5964 AU
+
+Step: 23 Actual (-0.7728 AU, -0.5125 AU)  Predicted: (0.1668 AU, -0.0205 AU)
+  Difference = 1.0607 AU
+  Gravity Magnitude=6.882076790287538e-06
+1000 Particles, Min dist: 0.2418 AU, Avg dist: 3.6198 AU, Max Dist: 7.9703 AU
+
+Step: 24 Actual (-0.7016 AU, -0.6069 AU)  Predicted: (0.1597 AU, 0.0261 AU)
+  Difference = 1.0688 AU
+  Gravity Magnitude=6.95859336880632e-06
+1000 Particles, Min dist: 0.1714 AU, Avg dist: 3.5657 AU, Max Dist: 7.9808 AU
+
+Step: 25 Actual (-0.6190 AU, -0.6914 AU)  Predicted: (0.1466 AU, -0.0172 AU)
+  Difference = 1.0201 AU
+  Gravity Magnitude=7.020970507149767e-06
+1000 Particles, Min dist: 0.1021 AU, Avg dist: 3.5515 AU, Max Dist: 7.9679 AU
+
+Step: 26 Actual (-0.5263 AU, -0.7646 AU)  Predicted: (0.1298 AU, 0.0607 AU)
+  Difference = 1.0544 AU
+  Gravity Magnitude=7.067021839573772e-06
+1000 Particles, Min dist: 0.2111 AU, Avg dist: 3.5419 AU, Max Dist: 7.9338 AU
+
+Step: 27 Actual (-0.4252 AU, -0.8255 AU)  Predicted: (0.2071 AU, -0.0706 AU)
+  Difference = 0.9847 AU
+  Gravity Magnitude=7.093553463934895e-06
+1000 Particles, Min dist: 0.0468 AU, Avg dist: 3.5243 AU, Max Dist: 7.3607 AU
+
+Step: 28 Actual (-0.3171 AU, -0.8731 AU)  Predicted: (0.1043 AU, 0.0331 AU)
+  Difference = 0.9993 AU
+  Gravity Magnitude=7.0962369769844965e-06
+1000 Particles, Min dist: 0.0367 AU, Avg dist: 3.5211 AU, Max Dist: 7.4484 AU
+
+Step: 29 Actual (-0.2039 AU, -0.9065 AU)  Predicted: (0.2276 AU, -0.0833 AU)
+  Difference = 0.9294 AU
+  Gravity Magnitude=7.069502332939013e-06
+1000 Particles, Min dist: 0.1817 AU, Avg dist: 3.5485 AU, Max Dist: 7.6900 AU
+
+Step: 30 Actual (-0.0874 AU, -0.9253 AU)  Predicted: (0.1174 AU, 0.0117 AU)
+  Difference = 0.9591 AU
+  Gravity Magnitude=7.0065033827975674e-06
+1000 Particles, Min dist: 0.1387 AU, Avg dist: 3.5077 AU, Max Dist: 7.5667 AU
+
+Step: 31 Actual (0.0305 AU, -0.9291 AU)  Predicted: (0.1477 AU, -0.0840 AU)
+  Difference = 0.8532 AU
+  Gravity Magnitude=6.899241716601172e-06
+1000 Particles, Min dist: 0.0778 AU, Avg dist: 3.4576 AU, Max Dist: 7.4186 AU
+
+Step: 32 Actual (0.1479 AU, -0.9180 AU)  Predicted: (0.1046 AU, 0.0151 AU)
+  Difference = 0.9341 AU
+  Gravity Magnitude=6.73897456119015e-06
+1000 Particles, Min dist: 0.2093 AU, Avg dist: 3.4248 AU, Max Dist: 7.6069 AU
+
+Step: 33 Actual (0.2629 AU, -0.8921 AU)  Predicted: (0.1856 AU, 0.0882 AU)
+  Difference = 0.9833 AU
+  Gravity Magnitude=6.517069880252226e-06
+1000 Particles, Min dist: 0.1785 AU, Avg dist: 3.4867 AU, Max Dist: 7.5946 AU
+
+Step: 34 Actual (0.3737 AU, -0.8518 AU)  Predicted: (0.1233 AU, 0.0519 AU)
+  Difference = 0.9377 AU
+  Gravity Magnitude=6.226484624563101e-06
+1000 Particles, Min dist: 0.1705 AU, Avg dist: 3.4550 AU, Max Dist: 7.5614 AU
+
+Step: 35 Actual (0.4784 AU, -0.7978 AU)  Predicted: (0.0871 AU, -0.0157 AU)
+  Difference = 0.8745 AU
+  Gravity Magnitude=5.863998341657962e-06
+1000 Particles, Min dist: 0.1663 AU, Avg dist: 3.4384 AU, Max Dist: 7.5099 AU
+
+Step: 36 Actual (0.5755 AU, -0.7309 AU)  Predicted: (0.0820 AU, -0.0599 AU)
+  Difference = 0.8330 AU
+  Gravity Magnitude=5.433208011631664e-06
+1000 Particles, Min dist: 0.0908 AU, Avg dist: 3.4351 AU, Max Dist: 7.0378 AU
+
+Step: 37 Actual (0.6633 AU, -0.6523 AU)  Predicted: (0.0305 AU, 0.0365 AU)
+  Difference = 0.9354 AU
+  Gravity Magnitude=4.948089441896766e-06
+1000 Particles, Min dist: 0.1910 AU, Avg dist: 3.3432 AU, Max Dist: 7.3481 AU
+
+Step: 38 Actual (0.7404 AU, -0.5632 AU)  Predicted: (-0.0897 AU, -0.0603 AU)
+  Difference = 0.9705 AU
+  Gravity Magnitude=4.436687279594671e-06
+1000 Particles, Min dist: 0.1228 AU, Avg dist: 3.3224 AU, Max Dist: 7.2375 AU
+
+Step: 39 Actual (0.8056 AU, -0.4650 AU)  Predicted: (0.1322 AU, -0.0703 AU)
+  Difference = 0.7806 AU
+  Gravity Magnitude=3.944048684528991e-06
+1000 Particles, Min dist: 0.1430 AU, Avg dist: 3.3560 AU, Max Dist: 7.1114 AU
+
+Step: 40 Actual (0.8579 AU, -0.3593 AU)  Predicted: (0.0600 AU, -0.1634 AU)
+  Difference = 0.8216 AU
+  Gravity Magnitude=3.5319381061834724e-06
+1000 Particles, Min dist: 0.1651 AU, Avg dist: 3.3170 AU, Max Dist: 6.9711 AU
+
+Step: 41 Actual (0.8963 AU, -0.2479 AU)  Predicted: (0.1166 AU, 0.0472 AU)
+  Difference = 0.8337 AU
+  Gravity Magnitude=3.2688712544045995e-06
+1000 Particles, Min dist: 0.2657 AU, Avg dist: 3.2848 AU, Max Dist: 6.8168 AU
+
+Step: 42 Actual (0.9203 AU, -0.1325 AU)  Predicted: (-0.0294 AU, 0.0292 AU)
+  Difference = 0.9634 AU
+  Gravity Magnitude=3.203269119968428e-06
+1000 Particles, Min dist: 0.1999 AU, Avg dist: 3.2996 AU, Max Dist: 6.6507 AU
+
+Step: 43 Actual (0.9295 AU, -0.0149 AU)  Predicted: (0.0741 AU, -0.2298 AU)
+  Difference = 0.8820 AU
+  Gravity Magnitude=3.33339817274904e-06
+1000 Particles, Min dist: 0.0250 AU, Avg dist: 3.2731 AU, Max Dist: 6.7138 AU
+
+Step: 44 Actual (0.9236 AU, 0.1029 AU)  Predicted: (0.1311 AU, -0.0781 AU)
+  Difference = 0.8129 AU
+  Gravity Magnitude=3.6100947776302785e-06
+1000 Particles, Min dist: 0.1437 AU, Avg dist: 3.2666 AU, Max Dist: 6.6670 AU
+
+Step: 45 Actual (0.9029 AU, 0.2191 AU)  Predicted: (0.1149 AU, -0.1544 AU)
+  Difference = 0.8721 AU
+  Gravity Magnitude=3.9705348374619485e-06
+1000 Particles, Min dist: 0.2484 AU, Avg dist: 3.2566 AU, Max Dist: 6.2638 AU
+
+Step: 46 Actual (0.8676 AU, 0.3317 AU)  Predicted: (0.0082 AU, -0.1362 AU)
+  Difference = 0.9785 AU
+  Gravity Magnitude=4.364302889005346e-06
+1000 Particles, Min dist: 0.2025 AU, Avg dist: 3.2623 AU, Max Dist: 6.5336 AU
+
+Step: 47 Actual (0.8182 AU, 0.4390 AU)  Predicted: (0.0912 AU, -0.2117 AU)
+  Difference = 0.9757 AU
+  Gravity Magnitude=4.7592098078182675e-06
+1000 Particles, Min dist: 0.0409 AU, Avg dist: 3.1859 AU, Max Dist: 6.2923 AU
+
+Step: 48 Actual (0.7556 AU, 0.5391 AU)  Predicted: (0.1145 AU, -0.0367 AU)
+  Difference = 0.8618 AU
+  Gravity Magnitude=5.137507700209929e-06
+1000 Particles, Min dist: 0.1906 AU, Avg dist: 3.2154 AU, Max Dist: 6.3543 AU
+
+Step: 49 Actual (0.6808 AU, 0.6305 AU)  Predicted: (0.1946 AU, -0.0516 AU)
+  Difference = 0.8376 AU
+  Gravity Magnitude=5.490852961305156e-06
+1000 Particles, Min dist: 0.0171 AU, Avg dist: 3.1688 AU, Max Dist: 6.4358 AU
+
+Step: 50 Actual (0.5949 AU, 0.7117 AU)  Predicted: (0.1223 AU, -0.0426 AU)
+  Difference = 0.8901 AU
+  Gravity Magnitude=5.816493965053357e-06
+1000 Particles, Min dist: 0.1226 AU, Avg dist: 3.2296 AU, Max Dist: 6.1336 AU
+
+Step: 51 Actual (0.4994 AU, 0.7813 AU)  Predicted: (0.1875 AU, -0.0429 AU)
+  Difference = 0.8812 AU
+  Gravity Magnitude=6.114794519868055e-06
+1000 Particles, Min dist: 0.2069 AU, Avg dist: 3.2226 AU, Max Dist: 6.6166 AU
+
+Step: 52 Actual (0.3957 AU, 0.8383 AU)  Predicted: (0.1005 AU, -0.0126 AU)
+  Difference = 0.9007 AU
+  Gravity Magnitude=6.38772069233714e-06
+1000 Particles, Min dist: 0.1695 AU, Avg dist: 3.1882 AU, Max Dist: 6.2000 AU
+
+Step: 53 Actual (0.2857 AU, 0.8816 AU)  Predicted: (0.1232 AU, -0.1165 AU)
+  Difference = 1.0112 AU
+  Gravity Magnitude=6.6379488902771175e-06
+1000 Particles, Min dist: 0.1561 AU, Avg dist: 3.2683 AU, Max Dist: 6.2484 AU
+
+Step: 54 Actual (0.1709 AU, 0.9105 AU)  Predicted: (0.1547 AU, -0.0873 AU)
+  Difference = 0.9980 AU
+  Gravity Magnitude=6.8683577758928735e-06
+1000 Particles, Min dist: 0.0569 AU, Avg dist: 3.2388 AU, Max Dist: 6.7477 AU
+
+Step: 55 Actual (0.0534 AU, 0.9246 AU)  Predicted: (0.1183 AU, -0.0684 AU)
+  Difference = 0.9952 AU
+  Gravity Magnitude=7.081751642974992e-06
+1000 Particles, Min dist: 0.1687 AU, Avg dist: 3.2362 AU, Max Dist: 6.7524 AU
+
+Step: 56 Actual (-0.0650 AU, 0.9237 AU)  Predicted: (0.1838 AU, -0.1072 AU)
+  Difference = 1.0605 AU
+  Gravity Magnitude=7.280720152907629e-06
+1000 Particles, Min dist: 0.2341 AU, Avg dist: 3.3566 AU, Max Dist: 6.4783 AU
+
+Step: 57 Actual (-0.1823 AU, 0.9076 AU)  Predicted: (0.1610 AU, -0.1213 AU)
+  Difference = 1.0847 AU
+  Gravity Magnitude=7.467575736350094e-06
+1000 Particles, Min dist: 0.0919 AU, Avg dist: 3.2946 AU, Max Dist: 6.6643 AU
+
+Step: 58 Actual (-0.2967 AU, 0.8768 AU)  Predicted: (0.1947 AU, -0.1371 AU)
+  Difference = 1.1267 AU
+  Gravity Magnitude=7.644332558097932e-06
+1000 Particles, Min dist: 0.0313 AU, Avg dist: 3.3322 AU, Max Dist: 6.8187 AU
+
+Step: 59 Actual (-0.4062 AU, 0.8316 AU)  Predicted: (0.2086 AU, -0.0199 AU)
+  Difference = 1.0503 AU
+  Gravity Magnitude=7.812704677231669e-06
+1000 Particles, Min dist: 0.1697 AU, Avg dist: 3.3258 AU, Max Dist: 6.9586 AU
+
+Step: 60 Actual (-0.5090 AU, 0.7728 AU)  Predicted: (0.1354 AU, -0.0330 AU)
+  Difference = 1.0319 AU
+  Gravity Magnitude=7.974109125510249e-06
+1000 Particles, Min dist: 0.2458 AU, Avg dist: 3.3787 AU, Max Dist: 7.0815 AU
+
+Step: 61 Actual (-0.6036 AU, 0.7014 AU)  Predicted: (0.1248 AU, -0.1022 AU)
+  Difference = 1.0846 AU
+  Gravity Magnitude=8.129664079042026e-06
+1000 Particles, Min dist: 0.1517 AU, Avg dist: 3.3635 AU, Max Dist: 7.1657 AU
+
+Step: 62 Actual (-0.6883 AU, 0.6186 AU)  Predicted: (0.1427 AU, -0.1626 AU)
+  Difference = 1.1405 AU
+  Gravity Magnitude=8.28017432742532e-06
+1000 Particles, Min dist: 0.0535 AU, Avg dist: 3.3550 AU, Max Dist: 7.2694 AU
+
+Step: 63 Actual (-0.7617 AU, 0.5256 AU)  Predicted: (0.0740 AU, -0.0766 AU)
+  Difference = 1.0300 AU
+  Gravity Magnitude=8.426096562723848e-06
+1000 Particles, Min dist: 0.1284 AU, Avg dist: 3.4193 AU, Max Dist: 7.3355 AU
+
+Step: 64 Actual (-0.8227 AU, 0.4240 AU)  Predicted: (0.3602 AU, 0.0298 AU)
+  Difference = 1.2469 AU
+  Gravity Magnitude=8.567476027331361e-06
+1000 Particles, Min dist: 0.0358 AU, Avg dist: 3.4701 AU, Max Dist: 7.2673 AU
+
+Step: 65 Actual (-0.8702 AU, 0.3155 AU)  Predicted: (0.1031 AU, 0.0081 AU)
+  Difference = 1.0207 AU
+  Gravity Magnitude=8.703844055505352e-06
+1000 Particles, Min dist: 0.0764 AU, Avg dist: 3.4516 AU, Max Dist: 7.4116 AU
+
+Step: 66 Actual (-0.9035 AU, 0.2018 AU)  Predicted: (0.1076 AU, -0.0207 AU)
+  Difference = 1.0353 AU
+  Gravity Magnitude=8.834063383194796e-06
+1000 Particles, Min dist: 0.1073 AU, Avg dist: 3.4489 AU, Max Dist: 7.4178 AU
+
+Step: 67 Actual (-0.9220 AU, 0.0849 AU)  Predicted: (0.2280 AU, -0.1609 AU)
+  Difference = 1.1760 AU
+  Gravity Magnitude=8.956105589881089e-06
+1000 Particles, Min dist: 0.2484 AU, Avg dist: 3.5181 AU, Max Dist: 7.4855 AU
+
+Step: 68 Actual (-0.9256 AU, -0.0335 AU)  Predicted: (0.1849 AU, -0.0996 AU)
+  Difference = 1.1124 AU
+  Gravity Magnitude=9.066744580517767e-06
+1000 Particles, Min dist: 0.2467 AU, Avg dist: 3.4128 AU, Max Dist: 7.6078 AU
+
+Step: 69 Actual (-0.9140 AU, -0.1513 AU)  Predicted: (0.2277 AU, -0.0464 AU)
+  Difference = 1.1465 AU
+  Gravity Magnitude=9.161155828478162e-06
+1000 Particles, Min dist: 0.2586 AU, Avg dist: 3.4346 AU, Max Dist: 7.7093 AU
+
+Step: 70 Actual (-0.8875 AU, -0.2666 AU)  Predicted: (0.3399 AU, -0.0191 AU)
+  Difference = 1.2521 AU
+  Gravity Magnitude=9.23243169674385e-06
+1000 Particles, Min dist: 0.1389 AU, Avg dist: 3.5383 AU, Max Dist: 7.6239 AU
+
+Step: 71 Actual (-0.8466 AU, -0.3776 AU)  Predicted: (0.2213 AU, -0.1853 AU)
+  Difference = 1.0850 AU
+  Gravity Magnitude=9.271073991316522e-06
+1000 Particles, Min dist: 0.2323 AU, Avg dist: 3.4397 AU, Max Dist: 7.8507 AU
+
+Step: 72 Actual (-0.7919 AU, -0.4825 AU)  Predicted: (0.2422 AU, -0.1393 AU)
+  Difference = 1.0895 AU
+  Gravity Magnitude=9.264629907812805e-06
+1000 Particles, Min dist: 0.2716 AU, Avg dist: 3.5683 AU, Max Dist: 7.5341 AU
+
+Step: 73 Actual (-0.7243 AU, -0.5795 AU)  Predicted: (0.3152 AU, -0.0960 AU)
+  Difference = 1.1464 AU
+  Gravity Magnitude=9.197823351002215e-06
+1000 Particles, Min dist: 0.2106 AU, Avg dist: 3.4688 AU, Max Dist: 7.6901 AU
+
+Step: 74 Actual (-0.6450 AU, -0.6671 AU)  Predicted: (0.2255 AU, -0.0944 AU)
+  Difference = 1.0420 AU
+  Gravity Magnitude=9.053801912783931e-06
+1000 Particles, Min dist: 0.1536 AU, Avg dist: 3.4811 AU, Max Dist: 7.6690 AU
+
+Step: 75 Actual (-0.5552 AU, -0.7439 AU)  Predicted: (0.1620 AU, -0.0415 AU)
+  Difference = 1.0038 AU
+  Gravity Magnitude=8.817376295640552e-06
+1000 Particles, Min dist: 0.0966 AU, Avg dist: 3.4075 AU, Max Dist: 7.8665 AU
+
+Step: 76 Actual (-0.4564 AU, -0.8086 AU)  Predicted: (0.2322 AU, -0.0341 AU)
+  Difference = 1.0363 AU
+  Gravity Magnitude=8.481070513228724e-06
+1000 Particles, Min dist: 0.1068 AU, Avg dist: 3.4608 AU, Max Dist: 7.8154 AU
+
+Step: 77 Actual (-0.3502 AU, -0.8602 AU)  Predicted: (0.2104 AU, -0.0589 AU)
+  Difference = 0.9779 AU
+  Gravity Magnitude=8.053867789699626e-06
+1000 Particles, Min dist: 0.0086 AU, Avg dist: 3.4298 AU, Max Dist: 7.4550 AU
+
+Step: 78 Actual (-0.2384 AU, -0.8980 AU)  Predicted: (0.1939 AU, -0.0784 AU)
+  Difference = 0.9266 AU
+  Gravity Magnitude=7.57020468389945e-06
+1000 Particles, Min dist: 0.1325 AU, Avg dist: 3.5749 AU, Max Dist: 7.6433 AU
+
+Step: 79 Actual (-0.1227 AU, -0.9212 AU)  Predicted: (0.1179 AU, -0.0694 AU)
+  Difference = 0.8852 AU
+  Gravity Magnitude=7.093403660315651e-06
+1000 Particles, Min dist: 0.1618 AU, Avg dist: 3.4661 AU, Max Dist: 7.6007 AU
+
+Step: 80 Actual (-0.0050 AU, -0.9296 AU)  Predicted: (0.1689 AU, -0.0999 AU)
+  Difference = 0.8477 AU
+  Gravity Magnitude=6.705736539297173e-06
+1000 Particles, Min dist: 0.0705 AU, Avg dist: 3.4213 AU, Max Dist: 7.3863 AU
+
+Step: 81 Actual (0.1127 AU, -0.9229 AU)  Predicted: (0.0302 AU, -0.0749 AU)
+  Difference = 0.8520 AU
+  Gravity Magnitude=6.481683285645621e-06
+1000 Particles, Min dist: 0.1449 AU, Avg dist: 3.4468 AU, Max Dist: 7.6684 AU
+
+Step: 82 Actual (0.2287 AU, -0.9014 AU)  Predicted: (0.2539 AU, -0.0796 AU)
+  Difference = 0.8222 AU
+  Gravity Magnitude=6.455702939779398e-06
+1000 Particles, Min dist: 0.2034 AU, Avg dist: 3.4928 AU, Max Dist: 7.1123 AU
+
+Step: 83 Actual (0.3409 AU, -0.8654 AU)  Predicted: (0.0678 AU, -0.1741 AU)
+  Difference = 0.7433 AU
+  Gravity Magnitude=6.609379034377229e-06
+1000 Particles, Min dist: 0.2802 AU, Avg dist: 3.3899 AU, Max Dist: 6.8409 AU
+
+Step: 84 Actual (0.4477 AU, -0.8154 AU)  Predicted: (0.0242 AU, -0.1115 AU)
+  Difference = 0.8215 AU
+  Gravity Magnitude=6.888976225162467e-06
+1000 Particles, Min dist: 0.1720 AU, Avg dist: 3.4170 AU, Max Dist: 7.6228 AU
+
+Step: 85 Actual (0.5472 AU, -0.7523 AU)  Predicted: (0.2059 AU, -0.0622 AU)
+  Difference = 0.7699 AU
+  Gravity Magnitude=7.234404092592538e-06
+1000 Particles, Min dist: 0.0580 AU, Avg dist: 3.3277 AU, Max Dist: 7.5689 AU
+
+Step: 86 Actual (0.6380 AU, -0.6771 AU)  Predicted: (0.1289 AU, -0.0914 AU)
+  Difference = 0.7760 AU
+  Gravity Magnitude=7.597392399815578e-06
+1000 Particles, Min dist: 0.1263 AU, Avg dist: 3.2613 AU, Max Dist: 7.4944 AU
+
+Step: 87 Actual (0.7184 AU, -0.5910 AU)  Predicted: (0.2070 AU, -0.0966 AU)
+  Difference = 0.7113 AU
+  Gravity Magnitude=7.945446018003727e-06
+1000 Particles, Min dist: 0.0692 AU, Avg dist: 3.1792 AU, Max Dist: 7.4022 AU
+
+Step: 88 Actual (0.7874 AU, -0.4954 AU)  Predicted: (0.1371 AU, -0.0542 AU)
+  Difference = 0.7858 AU
+  Gravity Magnitude=8.258518086294292e-06
+1000 Particles, Min dist: 0.1372 AU, Avg dist: 3.2240 AU, Max Dist: 6.8332 AU
+
+Step: 89 Actual (0.8436 AU, -0.3918 AU)  Predicted: (0.1773 AU, -0.0240 AU)
+  Difference = 0.7611 AU
+  Gravity Magnitude=8.524203570475037e-06
+1000 Particles, Min dist: 0.1345 AU, Avg dist: 3.2206 AU, Max Dist: 7.1622 AU
+
+Step: 90 Actual (0.8863 AU, -0.2819 AU)  Predicted: (0.1710 AU, -0.1379 AU)
+  Difference = 0.7296 AU
+  Gravity Magnitude=8.733837263248178e-06
+1000 Particles, Min dist: 0.2200 AU, Avg dist: 3.1587 AU, Max Dist: 7.0173 AU
+
+Step: 91 Actual (0.9147 AU, -0.1675 AU)  Predicted: (0.2494 AU, -0.0658 AU)
+  Difference = 0.6730 AU
+  Gravity Magnitude=8.879973096886296e-06
+1000 Particles, Min dist: 0.1405 AU, Avg dist: 3.1160 AU, Max Dist: 6.4270 AU
+
+Step: 92 Actual (0.9283 AU, -0.0503 AU)  Predicted: (0.2407 AU, 0.0047 AU)
+  Difference = 0.6898 AU
+  Gravity Magnitude=8.955125019089146e-06
+1000 Particles, Min dist: 0.1380 AU, Avg dist: 3.1818 AU, Max Dist: 6.6921 AU
+
+Step: 93 Actual (0.9270 AU, 0.0676 AU)  Predicted: (0.1977 AU, 0.0015 AU)
+  Difference = 0.7322 AU
+  Gravity Magnitude=8.95162010708416e-06
+1000 Particles, Min dist: 0.1849 AU, Avg dist: 3.1608 AU, Max Dist: 6.2178 AU
+
+Step: 94 Actual (0.9107 AU, 0.1845 AU)  Predicted: (0.1961 AU, -0.0737 AU)
+  Difference = 0.7598 AU
+  Gravity Magnitude=8.862528561785294e-06
+1000 Particles, Min dist: 0.1076 AU, Avg dist: 3.1658 AU, Max Dist: 6.5928 AU
+
+Step: 95 Actual (0.8797 AU, 0.2983 AU)  Predicted: (0.2307 AU, -0.0118 AU)
+  Difference = 0.7193 AU
+  Gravity Magnitude=8.683699131102953e-06
+1000 Particles, Min dist: 0.1771 AU, Avg dist: 3.2150 AU, Max Dist: 6.5255 AU
+
+Step: 96 Actual (0.8345 AU, 0.4074 AU)  Predicted: (0.2123 AU, -0.1101 AU)
+  Difference = 0.8093 AU
+  Gravity Magnitude=8.416834208593393e-06
+1000 Particles, Min dist: 0.1255 AU, Avg dist: 3.0948 AU, Max Dist: 6.4455 AU
+
+Step: 97 Actual (0.7758 AU, 0.5098 AU)  Predicted: (0.1877 AU, -0.0925 AU)
+  Difference = 0.8418 AU
+  Gravity Magnitude=8.073216324904206e-06
+1000 Particles, Min dist: 0.1236 AU, Avg dist: 3.1386 AU, Max Dist: 6.3543 AU
+
+Step: 98 Actual (0.7045 AU, 0.6040 AU)  Predicted: (0.2246 AU, -0.1499 AU)
+  Difference = 0.8938 AU
+  Gravity Magnitude=7.67714192018504e-06
+1000 Particles, Min dist: 0.0059 AU, Avg dist: 3.2116 AU, Max Dist: 6.4275 AU
+
+Step: 99 Actual (0.6218 AU, 0.6884 AU)  Predicted: (0.1521 AU, -0.0972 AU)
+  Difference = 0.9154 AU
+  Gravity Magnitude=7.26743876004193e-06
+1000 Particles, Min dist: 0.1161 AU, Avg dist: 3.2168 AU, Max Dist: 6.5305 AU
+
+Step: 100 Actual (0.5290 AU, 0.7617 AU)  Predicted: (0.1536 AU, -0.1649 AU)
+  Difference = 0.9997 AU
+  Gravity Magnitude=6.894921708230971e-06
+1000 Particles, Min dist: 0.2598 AU, Avg dist: 3.2266 AU, Max Dist: 6.6162 AU
+
+Step: 101 Actual (0.4277 AU, 0.8226 AU)  Predicted: (0.1951 AU, -0.0710 AU)
+  Difference = 0.9233 AU
+  Gravity Magnitude=6.613930240720205e-06
+1000 Particles, Min dist: 0.2209 AU, Avg dist: 3.2303 AU, Max Dist: 6.1357 AU
+
+Step: 102 Actual (0.3193 AU, 0.8700 AU)  Predicted: (0.0947 AU, -0.0663 AU)
+  Difference = 0.9630 AU
+  Gravity Magnitude=6.468463465737975e-06
+1000 Particles, Min dist: 0.1493 AU, Avg dist: 3.2742 AU, Max Dist: 6.7302 AU
+
+Step: 103 Actual (0.2058 AU, 0.9034 AU)  Predicted: (0.1398 AU, -0.1423 AU)
+  Difference = 1.0477 AU
+  Gravity Magnitude=6.4783936553799934e-06
+1000 Particles, Min dist: 0.0065 AU, Avg dist: 3.3075 AU, Max Dist: 6.7565 AU
+
+Step: 104 Actual (0.0889 AU, 0.9220 AU)  Predicted: (0.1070 AU, -0.2347 AU)
+  Difference = 1.1569 AU
+  Gravity Magnitude=6.6345377367618005e-06
+1000 Particles, Min dist: 0.1938 AU, Avg dist: 3.3330 AU, Max Dist: 6.7625 AU
+
+Step: 105 Actual (-0.0294 AU, 0.9256 AU)  Predicted: (0.2814 AU, -0.1722 AU)
+  Difference = 1.1409 AU
+  Gravity Magnitude=6.906201320796943e-06
+1000 Particles, Min dist: 0.2607 AU, Avg dist: 3.2751 AU, Max Dist: 6.7472 AU
+
+Step: 106 Actual (-0.1473 AU, 0.9140 AU)  Predicted: (0.0945 AU, -0.0892 AU)
+  Difference = 1.0320 AU
+  Gravity Magnitude=7.254931352903411e-06
+1000 Particles, Min dist: 0.1822 AU, Avg dist: 3.3442 AU, Max Dist: 6.7104 AU
+
+Step: 107 Actual (-0.2627 AU, 0.8876 AU)  Predicted: (0.2163 AU, -0.1503 AU)
+  Difference = 1.1431 AU
+  Gravity Magnitude=7.645624012771208e-06
+1000 Particles, Min dist: 0.0718 AU, Avg dist: 3.3187 AU, Max Dist: 6.7184 AU
+
+Step: 108 Actual (-0.3739 AU, 0.8467 AU)  Predicted: (0.1265 AU, -0.1375 AU)
+  Difference = 1.1041 AU
+  Gravity Magnitude=8.051554699336094e-06
+1000 Particles, Min dist: 0.1699 AU, Avg dist: 3.3507 AU, Max Dist: 6.8535 AU
+
+Step: 109 Actual (-0.4789 AU, 0.7919 AU)  Predicted: (0.2800 AU, 0.0132 AU)
+  Difference = 1.0873 AU
+  Gravity Magnitude=8.454812338841318e-06
+1000 Particles, Min dist: 0.2563 AU, Avg dist: 3.3564 AU, Max Dist: 6.9939 AU
+
+Step: 110 Actual (-0.5761 AU, 0.7242 AU)  Predicted: (0.2017 AU, -0.1243 AU)
+  Difference = 1.1510 AU
+  Gravity Magnitude=8.844667683703284e-06
+1000 Particles, Min dist: 0.1468 AU, Avg dist: 3.3633 AU, Max Dist: 7.1024 AU
+
+Step: 111 Actual (-0.6639 AU, 0.6446 AU)  Predicted: (0.1085 AU, 0.0433 AU)
+  Difference = 0.9789 AU
+  Gravity Magnitude=9.215527076883823e-06
+1000 Particles, Min dist: 0.2479 AU, Avg dist: 3.3135 AU, Max Dist: 7.2784 AU
+
+Step: 112 Actual (-0.7409 AU, 0.5545 AU)  Predicted: (0.2641 AU, -0.0634 AU)
+  Difference = 1.1797 AU
+  Gravity Magnitude=9.565173764518524e-06
+1000 Particles, Min dist: 0.1584 AU, Avg dist: 3.4096 AU, Max Dist: 7.3506 AU
+
+Step: 113 Actual (-0.8057 AU, 0.4553 AU)  Predicted: (0.3011 AU, -0.0567 AU)
+  Difference = 1.2195 AU
+  Gravity Magnitude=9.893467258389458e-06
+1000 Particles, Min dist: 0.1044 AU, Avg dist: 3.4414 AU, Max Dist: 7.3049 AU
+
+Step: 114 Actual (-0.8574 AU, 0.3487 AU)  Predicted: (0.1799 AU, -0.0818 AU)
+  Difference = 1.1230 AU
+  Gravity Magnitude=1.0201457463414402e-05
+1000 Particles, Min dist: 0.0699 AU, Avg dist: 3.4242 AU, Max Dist: 7.3294 AU
+
+Step: 115 Actual (-0.8950 AU, 0.2364 AU)  Predicted: (0.1482 AU, -0.0178 AU)
+  Difference = 1.0738 AU
+  Gravity Magnitude=1.049081385156089e-05
+1000 Particles, Min dist: 0.0088 AU, Avg dist: 3.3637 AU, Max Dist: 7.3396 AU
+
+Step: 116 Actual (-0.9180 AU, 0.1203 AU)  Predicted: (0.1194 AU, 0.0155 AU)
+  Difference = 1.0427 AU
+  Gravity Magnitude=1.0763474293219906e-05
+1000 Particles, Min dist: 0.2079 AU, Avg dist: 3.3722 AU, Max Dist: 7.4439 AU
+
+Step: 117 Actual (-0.9261 AU, 0.0021 AU)  Predicted: (0.2654 AU, 0.0911 AU)
+  Difference = 1.1948 AU
+  Gravity Magnitude=1.1021439378998739e-05
+1000 Particles, Min dist: 0.2326 AU, Avg dist: 3.3908 AU, Max Dist: 7.4153 AU
+
+Step: 118 Actual (-0.9190 AU, -0.1160 AU)  Predicted: (0.2076 AU, -0.0667 AU)
+  Difference = 1.1277 AU
+  Gravity Magnitude=1.1266659651333228e-05
+1000 Particles, Min dist: 0.2579 AU, Avg dist: 3.4461 AU, Max Dist: 7.5902 AU
+
+Step: 119 Actual (-0.8970 AU, -0.2323 AU)  Predicted: (0.2584 AU, -0.0680 AU)
+  Difference = 1.1670 AU
+  Gravity Magnitude=1.1500980332143929e-05
+1000 Particles, Min dist: 0.0846 AU, Avg dist: 3.4958 AU, Max Dist: 7.6808 AU
+
+Step: 120 Actual (-0.8603 AU, -0.3448 AU)  Predicted: (0.2291 AU, -0.0293 AU)
+  Difference = 1.1342 AU
+  Gravity Magnitude=1.1726120467046614e-05
+1000 Particles, Min dist: 0.0981 AU, Avg dist: 3.4478 AU, Max Dist: 7.7485 AU
+
+Step: 121 Actual (-0.8097 AU, -0.4517 AU)  Predicted: (0.2472 AU, -0.0466 AU)
+  Difference = 1.1319 AU
+  Gravity Magnitude=1.1943671806012049e-05
+1000 Particles, Min dist: 0.1919 AU, Avg dist: 3.4187 AU, Max Dist: 7.2154 AU
+
+Step: 122 Actual (-0.7459 AU, -0.5512 AU)  Predicted: (0.1980 AU, -0.0105 AU)
+  Difference = 1.0878 AU
+  Gravity Magnitude=1.2155108277335617e-05
+1000 Particles, Min dist: 0.2599 AU, Avg dist: 3.3327 AU, Max Dist: 7.8158 AU
+
+Step: 123 Actual (-0.6700 AU, -0.6418 AU)  Predicted: (0.2437 AU, 0.0079 AU)
+  Difference = 1.1211 AU
+  Gravity Magnitude=1.2361800481956798e-05
+1000 Particles, Min dist: 0.2522 AU, Avg dist: 3.3638 AU, Max Dist: 7.6659 AU
+
+Step: 124 Actual (-0.5832 AU, -0.7220 AU)  Predicted: (0.2870 AU, -0.0285 AU)
+  Difference = 1.1127 AU
+  Gravity Magnitude=1.2565031897327631e-05
+1000 Particles, Min dist: 0.1453 AU, Avg dist: 3.4402 AU, Max Dist: 7.7923 AU
+
+Step: 125 Actual (-0.4869 AU, -0.7905 AU)  Predicted: (0.3088 AU, -0.0781 AU)
+  Difference = 1.0681 AU
+  Gravity Magnitude=1.2766014889030993e-05
+1000 Particles, Min dist: 0.1595 AU, Avg dist: 3.3250 AU, Max Dist: 7.5755 AU
+
+Step: 126 Actual (-0.3828 AU, -0.8461 AU)  Predicted: (0.1345 AU, 0.0534 AU)
+  Difference = 1.0377 AU
+  Gravity Magnitude=1.2965905486712844e-05
+1000 Particles, Min dist: 0.0349 AU, Avg dist: 3.2745 AU, Max Dist: 7.6828 AU
+
+Step: 127 Actual (-0.2725 AU, -0.8881 AU)  Predicted: (0.2246 AU, -0.0872 AU)
+  Difference = 0.9426 AU
+  Gravity Magnitude=1.3165816384546501e-05
+1000 Particles, Min dist: 0.1517 AU, Avg dist: 3.3121 AU, Max Dist: 7.1586 AU
+
+Step: 128 Actual (-0.1578 AU, -0.9158 AU)  Predicted: (0.3412 AU, 0.1775 AU)
+  Difference = 1.2018 AU
+  Gravity Magnitude=1.3366827899132722e-05
+1000 Particles, Min dist: 0.1510 AU, Avg dist: 3.3247 AU, Max Dist: 7.5415 AU
+
+Step: 129 Actual (-0.0405 AU, -0.9286 AU)  Predicted: (0.3173 AU, 0.0791 AU)
+  Difference = 1.0693 AU
+  Gravity Magnitude=1.3569996734837968e-05
+1000 Particles, Min dist: 0.0825 AU, Avg dist: 3.3164 AU, Max Dist: 7.6026 AU
+
+Step: 130 Actual (0.0774 AU, -0.9265 AU)  Predicted: (0.2556 AU, 0.0174 AU)
+  Difference = 0.9606 AU
+  Gravity Magnitude=1.3776362410664653e-05
+1000 Particles, Min dist: 0.0234 AU, Avg dist: 3.2635 AU, Max Dist: 7.0656 AU
+
+Step: 131 Actual (0.1941 AU, -0.9094 AU)  Predicted: (0.2197 AU, 0.0224 AU)
+  Difference = 0.9322 AU
+  Gravity Magnitude=1.3986951113090321e-05
+1000 Particles, Min dist: 0.2386 AU, Avg dist: 3.2002 AU, Max Dist: 7.0355 AU
+
+Step: 132 Actual (0.3076 AU, -0.8777 AU)  Predicted: (0.4091 AU, 0.1006 AU)
+  Difference = 0.9836 AU
+  Gravity Magnitude=1.4202776556885699e-05
+1000 Particles, Min dist: 0.1121 AU, Avg dist: 3.1291 AU, Max Dist: 7.0426 AU
+
+Step: 133 Actual (0.4162 AU, -0.8318 AU)  Predicted: (0.3681 AU, 0.1302 AU)
+  Difference = 0.9632 AU
+  Gravity Magnitude=1.4424837145055911e-05
+1000 Particles, Min dist: 0.1546 AU, Avg dist: 3.1532 AU, Max Dist: 7.6396 AU
+
+Step: 134 Actual (0.5181 AU, -0.7726 AU)  Predicted: (0.3519 AU, 0.0615 AU)
+  Difference = 0.8505 AU
+  Gravity Magnitude=1.4654108286222976e-05
+1000 Particles, Min dist: 0.0083 AU, Avg dist: 3.1486 AU, Max Dist: 7.5969 AU
+
+Step: 135 Actual (0.6117 AU, -0.7009 AU)  Predicted: (0.3992 AU, 0.1822 AU)
+  Difference = 0.9083 AU
+  Gravity Magnitude=1.4891528097782012e-05
+1000 Particles, Min dist: 0.1182 AU, Avg dist: 3.0318 AU, Max Dist: 7.0561 AU
+
+Step: 136 Actual (0.6954 AU, -0.6180 AU)  Predicted: (0.2687 AU, 0.1945 AU)
+  Difference = 0.9177 AU
+  Gravity Magnitude=1.513797381287304e-05
+1000 Particles, Min dist: 0.0759 AU, Avg dist: 3.0275 AU, Max Dist: 7.4473 AU
+
+Step: 137 Actual (0.7679 AU, -0.5250 AU)  Predicted: (0.2915 AU, 0.2092 AU)
+  Difference = 0.8753 AU
+  Gravity Magnitude=1.5394224899344135e-05
+1000 Particles, Min dist: 0.0649 AU, Avg dist: 3.0066 AU, Max Dist: 6.9036 AU
+
+Step: 138 Actual (0.8281 AU, -0.4237 AU)  Predicted: (0.3351 AU, 0.2153 AU)
+  Difference = 0.8070 AU
+  Gravity Magnitude=1.566090702606507e-05
+1000 Particles, Min dist: 0.1648 AU, Avg dist: 2.9855 AU, Max Dist: 6.6363 AU
+
+Step: 139 Actual (0.8749 AU, -0.3155 AU)  Predicted: (0.1952 AU, 0.3057 AU)
+  Difference = 0.9208 AU
+  Gravity Magnitude=1.5938408366889385e-05
+1000 Particles, Min dist: 0.1871 AU, Avg dist: 2.9442 AU, Max Dist: 6.6720 AU
+
+Step: 140 Actual (0.9076 AU, -0.2023 AU)  Predicted: (0.2585 AU, 0.2453 AU)
+  Difference = 0.7885 AU
+  Gravity Magnitude=1.6226756079607834e-05
+1000 Particles, Min dist: 0.2006 AU, Avg dist: 2.9486 AU, Max Dist: 6.5650 AU
+
+Step: 141 Actual (0.9258 AU, -0.0857 AU)  Predicted: (0.2327 AU, 0.3394 AU)
+  Difference = 0.8130 AU
+  Gravity Magnitude=1.6525435950481706e-05
+1000 Particles, Min dist: 0.1293 AU, Avg dist: 2.9402 AU, Max Dist: 6.7544 AU
+
+Step: 142 Actual (0.9290 AU, 0.0322 AU)  Predicted: (0.2544 AU, 0.4198 AU)
+  Difference = 0.7780 AU
+  Gravity Magnitude=1.6833132226815495e-05
+1000 Particles, Min dist: 0.0751 AU, Avg dist: 2.9029 AU, Max Dist: 6.4937 AU
+
+Step: 143 Actual (0.9172 AU, 0.1495 AU)  Predicted: (0.1772 AU, 0.3218 AU)
+  Difference = 0.7598 AU
+  Gravity Magnitude=1.714735839463859e-05
+1000 Particles, Min dist: 0.1146 AU, Avg dist: 2.8908 AU, Max Dist: 6.4409 AU
+
+Step: 144 Actual (0.8905 AU, 0.2645 AU)  Predicted: (0.2043 AU, 0.5305 AU)
+  Difference = 0.7359 AU
+  Gravity Magnitude=1.746394572575125e-05
+1000 Particles, Min dist: 0.1193 AU, Avg dist: 2.7853 AU, Max Dist: 6.1721 AU
+
+Step: 145 Actual (0.8495 AU, 0.3752 AU)  Predicted: (0.2144 AU, 0.4618 AU)
+  Difference = 0.6410 AU
+  Gravity Magnitude=1.7776361284258224e-05
+1000 Particles, Min dist: 0.1480 AU, Avg dist: 2.9059 AU, Max Dist: 6.3023 AU
+
+Step: 146 Actual (0.7948 AU, 0.4798 AU)  Predicted: (-0.0257 AU, 0.4800 AU)
+  Difference = 0.8205 AU
+  Gravity Magnitude=1.8074854424183115e-05
+1000 Particles, Min dist: 0.0954 AU, Avg dist: 2.9603 AU, Max Dist: 6.2195 AU
+
+Step: 147 Actual (0.7272 AU, 0.5767 AU)  Predicted: (0.0561 AU, 0.4645 AU)
+  Difference = 0.6804 AU
+  Gravity Magnitude=1.8345505651941035e-05
+1000 Particles, Min dist: 0.1423 AU, Avg dist: 2.8267 AU, Max Dist: 6.3172 AU
+
+Step: 148 Actual (0.6478 AU, 0.6642 AU)  Predicted: (0.0499 AU, 0.5586 AU)
+  Difference = 0.6072 AU
+  Gravity Magnitude=1.8569411122533977e-05
+1000 Particles, Min dist: 0.1395 AU, Avg dist: 2.7823 AU, Max Dist: 6.4793 AU
+
+Step: 149 Actual (0.5579 AU, 0.7409 AU)  Predicted: (-0.1664 AU, 0.5270 AU)
+  Difference = 0.7552 AU
+  Gravity Magnitude=1.872251286148888e-05
+1000 Particles, Min dist: 0.1571 AU, Avg dist: 2.8070 AU, Max Dist: 5.9219 AU
+
+Step: 150 Actual (0.4589 AU, 0.8056 AU)  Predicted: (-0.0210 AU, 0.4057 AU)
+  Difference = 0.6248 AU
+  Gravity Magnitude=1.8776947080202445e-05
+1000 Particles, Min dist: 0.2722 AU, Avg dist: 2.8839 AU, Max Dist: 6.1723 AU
+
+Step: 151 Actual (0.3525 AU, 0.8572 AU)  Predicted: (-0.0961 AU, 0.3433 AU)
+  Difference = 0.6822 AU
+  Gravity Magnitude=1.8705004470100527e-05
+1000 Particles, Min dist: 0.2816 AU, Avg dist: 2.8818 AU, Max Dist: 6.0306 AU
+
+Step: 152 Actual (0.2404 AU, 0.8949 AU)  Predicted: (-0.0820 AU, 0.4842 AU)
+  Difference = 0.5221 AU
+  Gravity Magnitude=1.84863295602039e-05
+1000 Particles, Min dist: 0.0806 AU, Avg dist: 2.8019 AU, Max Dist: 6.7418 AU
+
+Step: 153 Actual (0.1243 AU, 0.9180 AU)  Predicted: (-0.1113 AU, 0.4291 AU)
+  Difference = 0.5427 AU
+  Gravity Magnitude=1.811717082327526e-05
+1000 Particles, Min dist: 0.1278 AU, Avg dist: 2.8111 AU, Max Dist: 6.2529 AU
+
+Step: 154 Actual (0.0062 AU, 0.9261 AU)  Predicted: (-0.1721 AU, 0.4179 AU)
+  Difference = 0.5386 AU
+  Gravity Magnitude=1.761757960585802e-05
+1000 Particles, Min dist: 0.1947 AU, Avg dist: 2.9152 AU, Max Dist: 6.7552 AU
+
+Step: 155 Actual (-0.1120 AU, 0.9191 AU)  Predicted: (-0.0912 AU, 0.2552 AU)
+  Difference = 0.6642 AU
+  Gravity Magnitude=1.7030920863246335e-05
+1000 Particles, Min dist: 0.1054 AU, Avg dist: 2.9516 AU, Max Dist: 6.7335 AU
+
+Step: 156 Actual (-0.2284 AU, 0.8971 AU)  Predicted: (0.0302 AU, 0.2238 AU)
+  Difference = 0.7212 AU
+  Gravity Magnitude=1.6413446038582852e-05
+1000 Particles, Min dist: 0.1358 AU, Avg dist: 3.0298 AU, Max Dist: 6.6924 AU
+
+Step: 157 Actual (-0.3410 AU, 0.8605 AU)  Predicted: (0.0054 AU, 0.1270 AU)
+  Difference = 0.8111 AU
+  Gravity Magnitude=1.5819344870488807e-05
+1000 Particles, Min dist: 0.3125 AU, Avg dist: 3.0554 AU, Max Dist: 6.9153 AU
+
+Step: 158 Actual (-0.4481 AU, 0.8098 AU)  Predicted: (-0.1108 AU, 0.2068 AU)
+  Difference = 0.6909 AU
+  Gravity Magnitude=1.529110274732018e-05
+1000 Particles, Min dist: 0.2105 AU, Avg dist: 3.0990 AU, Max Dist: 7.0689 AU
+
+Step: 159 Actual (-0.5478 AU, 0.7458 AU)  Predicted: (0.0071 AU, 0.2432 AU)
+  Difference = 0.7487 AU
+  Gravity Magnitude=1.485995086086712e-05
+1000 Particles, Min dist: 0.1802 AU, Avg dist: 3.0876 AU, Max Dist: 7.1094 AU
+
+Step: 160 Actual (-0.6386 AU, 0.6697 AU)  Predicted: (-0.0251 AU, 0.1725 AU)
+  Difference = 0.7897 AU
+  Gravity Magnitude=1.4551647011197975e-05
+1000 Particles, Min dist: 0.0464 AU, Avg dist: 3.1553 AU, Max Dist: 7.2645 AU
+
+Step: 161 Actual (-0.7189 AU, 0.5826 AU)  Predicted: (-0.1167 AU, 0.1251 AU)
+  Difference = 0.7563 AU
+  Gravity Magnitude=1.4389186662605803e-05
+1000 Particles, Min dist: 0.1530 AU, Avg dist: 3.0564 AU, Max Dist: 7.3304 AU
+
+Step: 162 Actual (-0.7875 AU, 0.4860 AU)  Predicted: (-0.1620 AU, 0.1957 AU)
+  Difference = 0.6896 AU
+  Gravity Magnitude=1.4388997069813215e-05
+1000 Particles, Min dist: 0.1682 AU, Avg dist: 3.1146 AU, Max Dist: 7.1532 AU
+
+Step: 163 Actual (-0.8433 AU, 0.3815 AU)  Predicted: (-0.0698 AU, 0.0100 AU)
+  Difference = 0.8581 AU
+  Gravity Magnitude=1.455431453599016e-05
+1000 Particles, Min dist: 0.1165 AU, Avg dist: 3.1340 AU, Max Dist: 7.3934 AU
+
+Step: 164 Actual (-0.8852 AU, 0.2707 AU)  Predicted: (-0.0208 AU, 0.1043 AU)
+  Difference = 0.8803 AU
+  Gravity Magnitude=1.4871905578422013e-05
+1000 Particles, Min dist: 0.0245 AU, Avg dist: 3.1494 AU, Max Dist: 7.2175 AU
+
+Step: 165 Actual (-0.9127 AU, 0.1555 AU)  Predicted: (-0.0455 AU, -0.0369 AU)
+  Difference = 0.8882 AU
+  Gravity Magnitude=1.531493457594099e-05
+1000 Particles, Min dist: 0.1570 AU, Avg dist: 3.1242 AU, Max Dist: 7.3698 AU
+
+Step: 166 Actual (-0.9253 AU, 0.0377 AU)  Predicted: (-0.0495 AU, -0.0439 AU)
+  Difference = 0.8796 AU
+  Gravity Magnitude=1.5849915462108663e-05
+1000 Particles, Min dist: 0.2594 AU, Avg dist: 3.1227 AU, Max Dist: 7.4446 AU
+
+Step: 167 Actual (-0.9227 AU, -0.0806 AU)  Predicted: (-0.1977 AU, 0.0219 AU)
+  Difference = 0.7323 AU
+  Gravity Magnitude=1.6443788698991375e-05
+1000 Particles, Min dist: 0.1773 AU, Avg dist: 2.9971 AU, Max Dist: 7.4234 AU
+
+Step: 168 Actual (-0.9052 AU, -0.1977 AU)  Predicted: (-0.1801 AU, 0.0149 AU)
+  Difference = 0.7556 AU
+  Gravity Magnitude=1.706855202225384e-05
+1000 Particles, Min dist: 0.1019 AU, Avg dist: 3.0461 AU, Max Dist: 7.6067 AU
+
+Step: 169 Actual (-0.8729 AU, -0.3115 AU)  Predicted: (-0.0570 AU, 0.0520 AU)
+  Difference = 0.8932 AU
+  Gravity Magnitude=1.7703063683629977e-05
+1000 Particles, Min dist: 0.0752 AU, Avg dist: 3.1248 AU, Max Dist: 7.5142 AU
+
+Step: 170 Actual (-0.8264 AU, -0.4202 AU)  Predicted: (-0.1451 AU, 0.0925 AU)
+  Difference = 0.8527 AU
+  Gravity Magnitude=1.8332866126460585e-05
+1000 Particles, Min dist: 0.1308 AU, Avg dist: 3.0256 AU, Max Dist: 7.7606 AU
+
+Step: 171 Actual (-0.7664 AU, -0.5222 AU)  Predicted: (-0.2238 AU, 0.0212 AU)
+  Difference = 0.7679 AU
+  Gravity Magnitude=1.8949052734706055e-05
+1000 Particles, Min dist: 0.2105 AU, Avg dist: 3.0554 AU, Max Dist: 7.7596 AU
+
+Step: 172 Actual (-0.6940 AU, -0.6156 AU)  Predicted: (-0.1235 AU, -0.0003 AU)
+  Difference = 0.8391 AU
+  Gravity Magnitude=1.954689568211339e-05
+1000 Particles, Min dist: 0.2724 AU, Avg dist: 3.0870 AU, Max Dist: 7.8004 AU
+
+Step: 173 Actual (-0.6103 AU, -0.6991 AU)  Predicted: (-0.1795 AU, 0.1258 AU)
+  Difference = 0.9306 AU
+  Gravity Magnitude=2.01246033384797e-05
+1000 Particles, Min dist: 0.1417 AU, Avg dist: 3.0348 AU, Max Dist: 7.7863 AU
+
+Step: 174 Actual (-0.5168 AU, -0.7712 AU)  Predicted: (-0.3771 AU, 0.2648 AU)
+  Difference = 1.0453 AU
+  Gravity Magnitude=2.068233719369873e-05
+1000 Particles, Min dist: 0.0651 AU, Avg dist: 2.9959 AU, Max Dist: 7.7058 AU
+
+Step: 175 Actual (-0.4149 AU, -0.8308 AU)  Predicted: (-0.3949 AU, 0.0332 AU)
+  Difference = 0.8643 AU
+  Gravity Magnitude=2.1221494095659246e-05
+1000 Particles, Min dist: 0.0597 AU, Avg dist: 2.8698 AU, Max Dist: 7.6908 AU
+
+Step: 176 Actual (-0.3062 AU, -0.8770 AU)  Predicted: (-0.2631 AU, 0.1172 AU)
+  Difference = 0.9951 AU
+  Gravity Magnitude=2.17442101785059e-05
+1000 Particles, Min dist: 0.0858 AU, Avg dist: 2.7813 AU, Max Dist: 7.4281 AU
+
+Step: 177 Actual (-0.1926 AU, -0.9090 AU)  Predicted: (-0.3899 AU, -0.0095 AU)
+  Difference = 0.9209 AU
+  Gravity Magnitude=2.2253032235318668e-05
+1000 Particles, Min dist: 0.2213 AU, Avg dist: 2.7110 AU, Max Dist: 7.0664 AU
+
+Step: 178 Actual (-0.0759 AU, -0.9263 AU)  Predicted: (-0.3792 AU, 0.1069 AU)
+  Difference = 1.0768 AU
+  Gravity Magnitude=2.2750708014198363e-05
+1000 Particles, Min dist: 0.0687 AU, Avg dist: 2.8231 AU, Max Dist: 6.9516 AU
+
+Step: 179 Actual (0.0420 AU, -0.9287 AU)  Predicted: (-0.3696 AU, 0.0933 AU)
+  Difference = 1.1018 AU
+  Gravity Magnitude=2.3240057449148555e-05
+1000 Particles, Min dist: 0.0863 AU, Avg dist: 2.7568 AU, Max Dist: 7.2422 AU
+
+Step: 180 Actual (0.1593 AU, -0.9161 AU)  Predicted: (-0.1510 AU, 0.0408 AU)
+  Difference = 1.0060 AU
+  Gravity Magnitude=2.372389716268493e-05
+1000 Particles, Min dist: 0.0972 AU, Avg dist: 2.7593 AU, Max Dist: 7.7007 AU
+
+Step: 181 Actual (0.2739 AU, -0.8888 AU)  Predicted: (-0.3687 AU, 0.1032 AU)
+  Difference = 1.1819 AU
+  Gravity Magnitude=2.4204998996394425e-05
+1000 Particles, Min dist: 0.1659 AU, Avg dist: 2.7569 AU, Max Dist: 6.8392 AU
+
+Step: 182 Actual (0.3842 AU, -0.8471 AU)  Predicted: (-0.3230 AU, 0.1942 AU)
+  Difference = 1.2587 AU
+  Gravity Magnitude=2.4686069605698494e-05
+1000 Particles, Min dist: 0.0943 AU, Avg dist: 2.8124 AU, Max Dist: 7.7113 AU
+
+Step: 183 Actual (0.4883 AU, -0.7918 AU)  Predicted: (-0.3333 AU, 0.1616 AU)
+  Difference = 1.2586 AU
+  Gravity Magnitude=2.516974260113486e-05
+1000 Particles, Min dist: 0.0663 AU, Avg dist: 2.7678 AU, Max Dist: 6.8162 AU
+
+Step: 184 Actual (0.5845 AU, -0.7237 AU)  Predicted: (-0.3719 AU, 0.1857 AU)
+  Difference = 1.3198 AU
+  Gravity Magnitude=2.5658577759098868e-05
+1000 Particles, Min dist: 0.1599 AU, Avg dist: 2.6576 AU, Max Dist: 7.1095 AU
+
+Step: 185 Actual (0.6713 AU, -0.6440 AU)  Predicted: (-0.3592 AU, 0.2396 AU)
+  Difference = 1.3575 AU
+  Gravity Magnitude=2.615506385167597e-05
+1000 Particles, Min dist: 0.1013 AU, Avg dist: 2.6389 AU, Max Dist: 7.0571 AU
+
+Step: 186 Actual (0.7474 AU, -0.5539 AU)  Predicted: (-0.2692 AU, 0.2303 AU)
+  Difference = 1.2839 AU
+  Gravity Magnitude=2.666162296685602e-05
+1000 Particles, Min dist: 0.1160 AU, Avg dist: 2.4887 AU, Max Dist: 7.4871 AU
+
+Step: 187 Actual (0.8114 AU, -0.4550 AU)  Predicted: (-0.2984 AU, 0.2318 AU)
+  Difference = 1.3050 AU
+  Gravity Magnitude=2.718061503364044e-05
+1000 Particles, Min dist: 0.0883 AU, Avg dist: 2.5152 AU, Max Dist: 7.3805 AU
+
+Step: 188 Actual (0.8623 AU, -0.3487 AU)  Predicted: (-0.4323 AU, 0.2274 AU)
+  Difference = 1.4170 AU
+  Gravity Magnitude=2.7714341790560534e-05
+1000 Particles, Min dist: 0.0486 AU, Avg dist: 2.4923 AU, Max Dist: 6.0977 AU
+
+Step: 189 Actual (0.8993 AU, -0.2367 AU)  Predicted: (-0.5891 AU, 0.3974 AU)
+  Difference = 1.6179 AU
+  Gravity Magnitude=2.8265049749616225e-05
+1000 Particles, Min dist: 0.0768 AU, Avg dist: 2.5708 AU, Max Dist: 7.1081 AU
+
+Step: 190 Actual (0.9219 AU, -0.1210 AU)  Predicted: (-0.5155 AU, 0.4352 AU)
+  Difference = 1.5413 AU
+  Gravity Magnitude=2.883493188306035e-05
+1000 Particles, Min dist: 0.1349 AU, Avg dist: 2.5166 AU, Max Dist: 5.9975 AU
+
+Step: 191 Actual (0.9296 AU, -0.0033 AU)  Predicted: (-0.6516 AU, 0.3960 AU)
+  Difference = 1.6308 AU
+  Gravity Magnitude=2.9426127844793297e-05
+1000 Particles, Min dist: 0.0609 AU, Avg dist: 2.5575 AU, Max Dist: 5.8032 AU
+
+Step: 192 Actual (0.9223 AU, 0.1144 AU)  Predicted: (-0.7043 AU, 0.3391 AU)
+  Difference = 1.6420 AU
+  Gravity Magnitude=3.0040722560557902e-05
+1000 Particles, Min dist: 0.1617 AU, Avg dist: 2.5705 AU, Max Dist: 5.9386 AU
+
+Step: 193 Actual (0.9001 AU, 0.2303 AU)  Predicted: (-0.8857 AU, 0.3402 AU)
+  Difference = 1.7892 AU
+  Gravity Magnitude=3.068074299808335e-05
+1000 Particles, Min dist: 0.2097 AU, Avg dist: 2.5640 AU, Max Dist: 6.3633 AU
+
+Step: 194 Actual (0.8634 AU, 0.3425 AU)  Predicted: (-0.9582 AU, 0.2985 AU)
+  Difference = 1.8221 AU
+  Gravity Magnitude=3.134815286673452e-05
+1000 Particles, Min dist: 0.2256 AU, Avg dist: 2.5234 AU, Max Dist: 6.3152 AU
+
+Step: 195 Actual (0.8127 AU, 0.4491 AU)  Predicted: (-0.8406 AU, 0.3753 AU)
+  Difference = 1.6549 AU
+  Gravity Magnitude=3.2044844895269755e-05
+1000 Particles, Min dist: 0.0546 AU, Avg dist: 2.3795 AU, Max Dist: 6.1930 AU
+
+Step: 196 Actual (0.7488 AU, 0.5485 AU)  Predicted: (-0.9235 AU, 0.3842 AU)
+  Difference = 1.6804 AU
+  Gravity Magnitude=3.277263018821045e-05
+1000 Particles, Min dist: 0.1773 AU, Avg dist: 2.2751 AU, Max Dist: 6.0488 AU
+
+Step: 197 Actual (0.6729 AU, 0.6389 AU)  Predicted: (-1.0069 AU, 0.4625 AU)
+  Difference = 1.6890 AU
+  Gravity Magnitude=3.353322395133296e-05
+1000 Particles, Min dist: 0.0912 AU, Avg dist: 2.2040 AU, Max Dist: 5.6428 AU
+
+Step: 198 Actual (0.5860 AU, 0.7191 AU)  Predicted: (-1.2396 AU, 0.3180 AU)
+  Difference = 1.8691 AU
+  Gravity Magnitude=3.4328226582802665e-05
+1000 Particles, Min dist: 0.1075 AU, Avg dist: 2.3708 AU, Max Dist: 6.1097 AU
+
+Step: 199 Actual (0.4896 AU, 0.7875 AU)  Predicted: (-1.4694 AU, 0.2432 AU)
+  Difference = 2.0332 AU
+  Gravity Magnitude=3.515909871862195e-05
+1000 Particles, Min dist: 0.2798 AU, Avg dist: 2.4925 AU, Max Dist: 5.9727 AU
+
+Step: 200 Actual (0.3852 AU, 0.8431 AU)  Predicted: (-1.5804 AU, 0.1804 AU)
+  Difference = 2.0744 AU
+  Gravity Magnitude=3.602712826224495e-05
+1000 Particles, Min dist: 0.2968 AU, Avg dist: 2.4857 AU, Max Dist: 5.9521 AU
+
+Step: 201 Actual (0.2746 AU, 0.8851 AU)  Predicted: (-1.6623 AU, 0.1766 AU)
+  Difference = 2.0624 AU
+  Gravity Magnitude=3.693338667698115e-05
+1000 Particles, Min dist: 0.1590 AU, Avg dist: 2.4326 AU, Max Dist: 5.5646 AU
+
+Step: 202 Actual (0.1595 AU, 0.9126 AU)  Predicted: (-1.6570 AU, 0.2693 AU)
+  Difference = 1.9270 AU
+  Gravity Magnitude=3.7878670838828374e-05
+1000 Particles, Min dist: 0.0653 AU, Avg dist: 2.2168 AU, Max Dist: 5.4339 AU
+
+Step: 203 Actual (0.0418 AU, 0.9252 AU)  Predicted: (-1.6201 AU, 0.1743 AU)
+  Difference = 1.8237 AU
+  Gravity Magnitude=3.886342552283211e-05
+1000 Particles, Min dist: 0.2367 AU, Avg dist: 2.0945 AU, Max Dist: 6.7107 AU
+
+Step: 204 Actual (-0.0766 AU, 0.9228 AU)  Predicted: (-1.7275 AU, 0.1136 AU)
+  Difference = 1.8386 AU
+  Gravity Magnitude=3.988764017786271e-05
+1000 Particles, Min dist: 0.2432 AU, Avg dist: 2.0845 AU, Max Dist: 6.1782 AU
+
+Step: 205 Actual (-0.1937 AU, 0.9053 AU)  Predicted: (-1.8021 AU, -0.0163 AU)
+  Difference = 1.8538 AU
+  Gravity Magnitude=4.0950712223343805e-05
+1000 Particles, Min dist: 0.2651 AU, Avg dist: 2.0687 AU, Max Dist: 6.1512 AU
+
+Step: 206 Actual (-0.3076 AU, 0.8730 AU)  Predicted: (-1.4621 AU, 0.1875 AU)
+  Difference = 1.3426 AU
+  Gravity Magnitude=4.205126814584967e-05
+1000 Particles, Min dist: 0.1051 AU, Avg dist: 1.5777 AU, Max Dist: 5.6117 AU
+
+Step: 207 Actual (-0.4166 AU, 0.8264 AU)  Predicted: (-1.3716 AU, 0.1682 AU)
+  Difference = 1.1599 AU
+  Gravity Magnitude=4.318693416001194e-05
+1000 Particles, Min dist: 0.2297 AU, Avg dist: 1.3849 AU, Max Dist: 4.0691 AU
+
+Step: 208 Actual (-0.5187 AU, 0.7664 AU)  Predicted: (-1.4139 AU, -0.0404 AU)
+  Difference = 1.2051 AU
+  Gravity Magnitude=4.435405195516192e-05
+1000 Particles, Min dist: 0.1979 AU, Avg dist: 1.4524 AU, Max Dist: 4.2829 AU
+
+Step: 209 Actual (-0.6123 AU, 0.6938 AU)  Predicted: (-1.3097 AU, -0.1933 AU)
+  Difference = 1.1284 AU
+  Gravity Magnitude=4.554734519070322e-05
+1000 Particles, Min dist: 0.2193 AU, Avg dist: 1.3573 AU, Max Dist: 4.0737 AU
+
+Step: 210 Actual (-0.6960 AU, 0.6099 AU)  Predicted: (-1.5500 AU, -0.2329 AU)
+  Difference = 1.1999 AU
+  Gravity Magnitude=4.675956367024003e-05
+1000 Particles, Min dist: 0.1162 AU, Avg dist: 1.4105 AU, Max Dist: 4.4691 AU
+
+Step: 211 Actual (-0.7682 AU, 0.5160 AU)  Predicted: (-1.5840 AU, -0.2170 AU)
+  Difference = 1.0967 AU
+  Gravity Magnitude=4.7981170578621974e-05
+1000 Particles, Min dist: 0.1952 AU, Avg dist: 1.3072 AU, Max Dist: 3.6125 AU
+
+Step: 212 Actual (-0.8279 AU, 0.4136 AU)  Predicted: (-1.7529 AU, -0.4559 AU)
+  Difference = 1.2696 AU
+  Gravity Magnitude=4.920019898736463e-05
+1000 Particles, Min dist: 0.1007 AU, Avg dist: 1.4945 AU, Max Dist: 3.3511 AU
+
+Step: 213 Actual (-0.8741 AU, 0.3046 AU)  Predicted: (-1.6177 AU, -0.4436 AU)
+  Difference = 1.0549 AU
+  Gravity Magnitude=5.0402485075952655e-05
+1000 Particles, Min dist: 0.0876 AU, Avg dist: 1.3134 AU, Max Dist: 2.9987 AU
+
+Step: 214 Actual (-0.9060 AU, 0.1905 AU)  Predicted: (-1.3620 AU, -0.3916 AU)
+  Difference = 0.7394 AU
+  Gravity Magnitude=5.1572565563480685e-05
+1000 Particles, Min dist: 0.1774 AU, Avg dist: 1.0196 AU, Max Dist: 2.7074 AU
+
+Step: 215 Actual (-0.9231 AU, 0.0733 AU)  Predicted: (-1.4433 AU, -0.5246 AU)
+  Difference = 0.7925 AU
+  Gravity Magnitude=5.26955468812973e-05
+1000 Particles, Min dist: 0.1861 AU, Avg dist: 1.1178 AU, Max Dist: 2.7503 AU
+
+Step: 216 Actual (-0.9251 AU, -0.0451 AU)  Predicted: (-1.2807 AU, -0.8108 AU)
+  Difference = 0.8443 AU
+  Gravity Magnitude=5.376010838227947e-05
+1000 Particles, Min dist: 0.1468 AU, Avg dist: 1.2138 AU, Max Dist: 2.8069 AU
+
+Step: 217 Actual (-0.9120 AU, -0.1627 AU)  Predicted: (-1.3272 AU, -0.9335 AU)
+  Difference = 0.8756 AU
+  Gravity Magnitude=5.4762372813303695e-05
+1000 Particles, Min dist: 0.0837 AU, Avg dist: 1.2323 AU, Max Dist: 2.5904 AU
+
+Step: 218 Actual (-0.8841 AU, -0.2777 AU)  Predicted: (-1.4854 AU, -1.0981 AU)
+  Difference = 1.0171 AU
+  Gravity Magnitude=5.570965042950247e-05
+1000 Particles, Min dist: 0.0859 AU, Avg dist: 1.3834 AU, Max Dist: 2.6104 AU
+
+Step: 219 Actual (-0.8418 AU, -0.3882 AU)  Predicted: (-1.3386 AU, -1.0523 AU)
+  Difference = 0.8294 AU
+  Gravity Magnitude=5.6622312828782824e-05
+1000 Particles, Min dist: 0.1062 AU, Avg dist: 1.1498 AU, Max Dist: 2.5293 AU
+
+Step: 220 Actual (-0.7858 AU, -0.4923 AU)  Predicted: (-1.1782 AU, -1.0441 AU)
+  Difference = 0.6771 AU
+  Gravity Magnitude=5.7531904831895284e-05
+1000 Particles, Min dist: 0.2353 AU, Avg dist: 1.1428 AU, Max Dist: 2.5338 AU
+
+Step: 221 Actual (-0.7170 AU, -0.5885 AU)  Predicted: (-1.0675 AU, -1.2205 AU)
+  Difference = 0.7227 AU
+  Gravity Magnitude=5.847467975011936e-05
+1000 Particles, Min dist: 0.3218 AU, Avg dist: 1.1802 AU, Max Dist: 2.5725 AU
+
+Step: 222 Actual (-0.6366 AU, -0.6751 AU)  Predicted: (-0.9262 AU, -1.2061 AU)
+  Difference = 0.6049 AU
+  Gravity Magnitude=5.948191771263276e-05
+1000 Particles, Min dist: 0.2729 AU, Avg dist: 1.1825 AU, Max Dist: 2.5315 AU
+
+Step: 223 Actual (-0.5459 AU, -0.7507 AU)  Predicted: (-1.2379 AU, -1.3307 AU)
+  Difference = 0.9029 AU
+  Gravity Magnitude=6.057042490312947e-05
+1000 Particles, Min dist: 0.0901 AU, Avg dist: 1.3665 AU, Max Dist: 2.6503 AU
+
+Step: 224 Actual (-0.4463 AU, -0.8142 AU)  Predicted: (-0.8206 AU, -1.1906 AU)
+  Difference = 0.5308 AU
+  Gravity Magnitude=6.173705377105962e-05
+1000 Particles, Min dist: 0.2220 AU, Avg dist: 1.1431 AU, Max Dist: 2.6358 AU
+
+Step: 225 Actual (-0.3395 AU, -0.8646 AU)  Predicted: (-0.5340 AU, -1.2371 AU)
+  Difference = 0.4203 AU
+  Gravity Magnitude=6.295971556836975e-05
+1000 Particles, Min dist: 0.1879 AU, Avg dist: 1.0660 AU, Max Dist: 2.8280 AU
+
+Step: 226 Actual (-0.2272 AU, -0.9009 AU)  Predicted: (-0.7034 AU, -1.4208 AU)
+  Difference = 0.7050 AU
+  Gravity Magnitude=6.420535967997238e-05
+1000 Particles, Min dist: 0.1580 AU, Avg dist: 1.1838 AU, Max Dist: 2.9177 AU
+
+Step: 227 Actual (-0.1112 AU, -0.9227 AU)  Predicted: (-0.6528 AU, -1.4576 AU)
+  Difference = 0.7612 AU
+  Gravity Magnitude=6.544371938393242e-05
+1000 Particles, Min dist: 0.3381 AU, Avg dist: 1.3748 AU, Max Dist: 2.9469 AU
+
+Step: 228 Actual (0.0065 AU, -0.9296 AU)  Predicted: (-1.1748 AU, -1.1987 AU)
+  Difference = 1.2116 AU
+  Gravity Magnitude=6.666370826553427e-05
+1000 Particles, Min dist: 0.3690 AU, Avg dist: 1.5934 AU, Max Dist: 2.9693 AU
+
+Step: 229 Actual (0.1242 AU, -0.9215 AU)  Predicted: (-0.5950 AU, -1.3871 AU)
+  Difference = 0.8568 AU
+  Gravity Magnitude=6.788638409869853e-05
+1000 Particles, Min dist: 0.2038 AU, Avg dist: 1.2309 AU, Max Dist: 3.1599 AU
+
+Step: 230 Actual (0.2398 AU, -0.8985 AU)  Predicted: (-0.5285 AU, -1.1634 AU)
+  Difference = 0.8127 AU
+  Gravity Magnitude=6.916633820245654e-05
+1000 Particles, Min dist: 0.1925 AU, Avg dist: 1.3689 AU, Max Dist: 3.1570 AU
+
+Step: 231 Actual (0.3516 AU, -0.8611 AU)  Predicted: (-0.9527 AU, -1.4649 AU)
+  Difference = 1.4373 AU
+  Gravity Magnitude=7.057705885211846e-05
+1000 Particles, Min dist: 0.2035 AU, Avg dist: 1.8236 AU, Max Dist: 3.1603 AU
+
+Step: 232 Actual (0.4578 AU, -0.8098 AU)  Predicted: (-0.4055 AU, -1.0110 AU)
+  Difference = 0.8863 AU
+  Gravity Magnitude=7.218624661987215e-05
+1000 Particles, Min dist: 0.1809 AU, Avg dist: 1.4701 AU, Max Dist: 3.1692 AU
+
+Step: 233 Actual (0.5565 AU, -0.7455 AU)  Predicted: (-0.7996 AU, -1.2170 AU)
+  Difference = 1.4358 AU
+  Gravity Magnitude=7.403542149639065e-05
+1000 Particles, Min dist: 0.2849 AU, Avg dist: 1.8506 AU, Max Dist: 3.2712 AU
+
+Step: 234 Actual (0.6463 AU, -0.6691 AU)  Predicted: (-1.0312 AU, -1.3082 AU)
+  Difference = 1.7951 AU
+  Gravity Magnitude=7.613461957263159e-05
+1000 Particles, Min dist: 0.0975 AU, Avg dist: 2.0678 AU, Max Dist: 3.4351 AU
+
+Step: 235 Actual (0.7257 AU, -0.5820 AU)  Predicted: (-0.2158 AU, -0.9362 AU)
+  Difference = 1.0059 AU
+  Gravity Magnitude=7.847108340540884e-05
+1000 Particles, Min dist: 0.3292 AU, Avg dist: 1.4357 AU, Max Dist: 3.6105 AU
+
+Step: 236 Actual (0.7934 AU, -0.4856 AU)  Predicted: (-0.4118 AU, -1.0422 AU)
+  Difference = 1.3276 AU
+  Gravity Magnitude=8.10230260520752e-05
+1000 Particles, Min dist: 0.1292 AU, Avg dist: 1.8254 AU, Max Dist: 3.6172 AU
+
+Step: 237 Actual (0.8484 AU, -0.3813 AU)  Predicted: (0.2953 AU, -1.2473 AU)
+  Difference = 1.0276 AU
+  Gravity Magnitude=8.37707066939704e-05
+1000 Particles, Min dist: 0.2037 AU, Avg dist: 1.5087 AU, Max Dist: 3.7970 AU
+
+Step: 238 Actual (0.8897 AU, -0.2709 AU)  Predicted: (-0.2469 AU, -1.2004 AU)
+  Difference = 1.4683 AU
+  Gravity Magnitude=8.670219393494572e-05
+1000 Particles, Min dist: 0.1780 AU, Avg dist: 1.8120 AU, Max Dist: 3.8119 AU
+
+Step: 239 Actual (0.9166 AU, -0.1561 AU)  Predicted: (-0.3505 AU, -1.4144 AU)
+  Difference = 1.7857 AU
+  Gravity Magnitude=8.981483721848236e-05
+1000 Particles, Min dist: 0.5063 AU, Avg dist: 2.1945 AU, Max Dist: 3.8483 AU
+
+Step: 240 Actual (0.9288 AU, -0.0388 AU)  Predicted: (-0.1999 AU, -0.9021 AU)
+  Difference = 1.4210 AU
+  Gravity Magnitude=9.311444446911398e-05
+1000 Particles, Min dist: 0.1418 AU, Avg dist: 1.7241 AU, Max Dist: 3.9132 AU
+
+Step: 241 Actual (0.9260 AU, 0.0791 AU)  Predicted: (-0.3698 AU, -1.0241 AU)
+  Difference = 1.7018 AU
+  Gravity Magnitude=9.661370241592881e-05
+1000 Particles, Min dist: 0.1923 AU, Avg dist: 2.0775 AU, Max Dist: 3.8287 AU
+
+Step: 242 Actual (0.9083 AU, 0.1958 AU)  Predicted: (-0.2398 AU, -0.6462 AU)
+  Difference = 1.4238 AU
+  Gravity Magnitude=0.00010033065150153817
+1000 Particles, Min dist: 0.2814 AU, Avg dist: 1.8267 AU, Max Dist: 4.0031 AU
+
+Step: 243 Actual (0.8759 AU, 0.3092 AU)  Predicted: (-0.9799 AU, -1.5857 AU)
+  Difference = 2.6523 AU
+  Gravity Magnitude=0.00010428751390230922
+1000 Particles, Min dist: 0.3418 AU, Avg dist: 2.9324 AU, Max Dist: 4.0702 AU
+
+Step: 244 Actual (0.8293 AU, 0.4177 AU)  Predicted: (0.3185 AU, -1.2249 AU)
+  Difference = 1.7203 AU
+  Gravity Magnitude=0.000108509911121793
+1000 Particles, Min dist: 0.2835 AU, Avg dist: 2.1570 AU, Max Dist: 3.9519 AU
+
+Step: 245 Actual (0.7693 AU, 0.5194 AU)  Predicted: (1.0200 AU, -0.3904 AU)
+  Difference = 0.9437 AU
+  Gravity Magnitude=0.00011302640816569487
+1000 Particles, Min dist: 0.1777 AU, Avg dist: 0.9804 AU, Max Dist: 2.0979 AU
+
+Step: 246 Actual (0.6969 AU, 0.6128 AU)  Predicted: (-1.0953 AU, -1.6153 AU)
+  Difference = 2.8594 AU
+  Gravity Magnitude=0.00011786830159359996
+1000 Particles, Min dist: 0.2355 AU, Avg dist: 2.9373 AU, Max Dist: 4.1164 AU
+
+Step: 247 Actual (0.6132 AU, 0.6961 AU)  Predicted: (-1.4925 AU, -2.6770 AU)
+  Difference = 3.9764 AU
+  Gravity Magnitude=0.000123069579559501
+1000 Particles, Min dist: 3.4562 AU, Avg dist: 3.9817 AU, Max Dist: 4.0574 AU
+
+Step: 248 Actual (0.5195 AU, 0.7682 AU)  Predicted: (-0.8939 AU, -2.1067 AU)
+  Difference = 3.2035 AU
+  Gravity Magnitude=0.00012866700010351532
+1000 Particles, Min dist: 0.5425 AU, Avg dist: 3.3344 AU, Max Dist: 4.0759 AU
+
+Step: 249 Actual (0.4173 AU, 0.8278 AU)  Predicted: (1.3489 AU, -1.2247 AU)
+  Difference = 2.2540 AU
+  Gravity Magnitude=0.00013470025059168344
+1000 Particles, Min dist: 2.2464 AU, Avg dist: 2.2844 AU, Max Dist: 4.1559 AU
+
+Step: 250 Actual (0.3084 AU, 0.8739 AU)  Predicted: (-0.5098 AU, -0.2982 AU)
+  Difference = 1.4295 AU
+  Gravity Magnitude=0.000141212164012474
+1000 Particles, Min dist: 0.4629 AU, Avg dist: 1.7958 AU, Max Dist: 4.1393 AU
+
+Step: 251 Actual (0.1945 AU, 0.9058 AU)  Predicted: (-0.7626 AU, -1.7336 AU)
+  Difference = 2.8076 AU
+  Gravity Magnitude=0.00014824897701955095
+1000 Particles, Min dist: 0.3597 AU, Avg dist: 2.9586 AU, Max Dist: 4.1239 AU
+
+Step: 252 Actual (0.0774 AU, 0.9230 AU)  Predicted: (-1.1008 AU, -2.3466 AU)
+  Difference = 3.4754 AU
+  Gravity Magnitude=0.00015586062106431428
+1000 Particles, Min dist: 0.2134 AU, Avg dist: 3.5144 AU, Max Dist: 3.6558 AU
+
+Step: 253 Actual (-0.0410 AU, 0.9251 AU)  Predicted: (1.7807 AU, -0.6773 AU)
+  Difference = 2.4262 AU
+  Gravity Magnitude=0.0001641010426299032
+1000 Particles, Min dist: 0.4848 AU, Avg dist: 2.4334 AU, Max Dist: 2.4491 AU
+
+Step: 254 Actual (-0.1587 AU, 0.9121 AU)  Predicted: (-0.4862 AU, 1.1080 AU)
+  Difference = 0.3816 AU
+  Gravity Magnitude=0.00017302855224451077
+1000 Particles, Min dist: 0.3996 AU, Avg dist: 0.4129 AU, Max Dist: 2.6200 AU
+
+Step: 255 Actual (-0.2738 AU, 0.8842 AU)  Predicted: (-0.6188 AU, -1.1741 AU)
+  Difference = 2.0870 AU
+  Gravity Magnitude=0.0001827062052283932
+1000 Particles, Min dist: 0.1798 AU, Avg dist: 2.1216 AU, Max Dist: 3.6270 AU
+
+Step: 256 Actual (-0.3844 AU, 0.8419 AU)  Predicted: (-0.9147 AU, -1.5579 AU)
+  Difference = 2.4576 AU
+  Gravity Magnitude=0.00019320222049611161
+1000 Particles, Min dist: 0.1286 AU, Avg dist: 2.4937 AU, Max Dist: 3.6949 AU
+
+Step: 257 Actual (-0.4888 AU, 0.7858 AU)  Predicted: (-0.5977 AU, -2.4173 AU)
+  Difference = 3.2050 AU
+  Gravity Magnitude=0.00020459044758642608
+1000 Particles, Min dist: 0.2628 AU, Avg dist: 3.2672 AU, Max Dist: 3.7508 AU
+
+Step: 258 Actual (-0.5852 AU, 0.7169 AU)  Predicted: (-0.7371 AU, -3.0417 AU)
+  Difference = 3.7616 AU
+  Gravity Magnitude=0.00021695089676852789
+1000 Particles, Min dist: 0.0928 AU, Avg dist: 3.7623 AU, Max Dist: 3.7713 AU
+
+Step: 259 Actual (-0.6720 AU, 0.6362 AU)  Predicted: (-0.5013 AU, -2.1249 AU)
+  Difference = 2.7664 AU
+  Gravity Magnitude=0.0002303703528895848
+1000 Particles, Min dist: 0.3787 AU, Avg dist: 2.7919 AU, Max Dist: 3.2792 AU
+
+Step: 260 Actual (-0.7478 AU, 0.5452 AU)  Predicted: (-0.3252 AU, -2.7187 AU)
+  Difference = 3.2911 AU
+  Gravity Magnitude=0.000244943100887902
+1000 Particles, Min dist: 3.2911 AU, Avg dist: 3.2911 AU, Max Dist: 3.2911 AU
+
+Step: 261 Actual (-0.8113 AU, 0.4452 AU)  Predicted: (-0.8091 AU, -0.4744 AU)
+  Difference = 0.9196 AU
+  Gravity Magnitude=0.0002607717999009448
+1000 Particles, Min dist: 0.2682 AU, Avg dist: 1.1893 AU, Max Dist: 3.2883 AU
+
+Step: 262 Actual (-0.8617 AU, 0.3380 AU)  Predicted: (-0.5725 AU, -2.7517 AU)
+  Difference = 3.1032 AU
+  Gravity Magnitude=0.00027796855396293506
+1000 Particles, Min dist: 0.2541 AU, Avg dist: 3.1557 AU, Max Dist: 3.1651 AU
+
+Step: 263 Actual (-0.8979 AU, 0.2252 AU)  Predicted: (-0.7944 AU, 0.1201 AU)
+  Difference = 0.1475 AU
+  Gravity Magnitude=0.000296656240764269
+1000 Particles, Min dist: 0.1117 AU, Avg dist: 0.1957 AU, Max Dist: 0.2174 AU
+
+Step: 264 Actual (-0.9195 AU, 0.1088 AU)  Predicted: (-0.7762 AU, 0.1695 AU)
+  Difference = 0.1556 AU
+  Gravity Magnitude=0.0003169701762732504
+1000 Particles, Min dist: 0.1556 AU, Avg dist: 0.1556 AU, Max Dist: 0.1556 AU
+
+Step: 265 Actual (-0.9261 AU, -0.0095 AU)  Predicted: (-0.1706 AU, -3.0747 AU)
+  Difference = 3.1569 AU
+  Gravity Magnitude=0.00033906021282435777
+1000 Particles, Min dist: 3.1569 AU, Avg dist: 3.1569 AU, Max Dist: 3.1569 AU
+
+Step: 266 Actual (-0.9175 AU, -0.1275 AU)  Predicted: (-0.0563 AU, -3.0417 AU)
+  Difference = 3.0388 AU
+  Gravity Magnitude=0.00036309339255181445
+1000 Particles, Min dist: 3.0388 AU, Avg dist: 3.0388 AU, Max Dist: 3.0388 AU
+
+Step: 267 Actual (-0.8940 AU, -0.2435 AU)  Predicted: (0.0523 AU, -2.9955 AU)
+  Difference = 2.9102 AU
+  Gravity Magnitude=0.00038925730847754733
+1000 Particles, Min dist: 2.9102 AU, Avg dist: 2.9102 AU, Max Dist: 2.9102 AU
+
+Step: 268 Actual (-0.8560 AU, -0.3555 AU)  Predicted: (0.1545 AU, -2.9360 AU)
+  Difference = 2.7712 AU
+  Gravity Magnitude=0.00041776436504554186
+1000 Particles, Min dist: 2.7712 AU, Avg dist: 2.7712 AU, Max Dist: 2.7712 AU
+
+Step: 269 Actual (-0.8040 AU, -0.4618 AU)  Predicted: (0.2490 AU, -2.8645 AU)
+  Difference = 2.6234 AU
+  Gravity Magnitude=0.00044885718332371243
+1000 Particles, Min dist: 2.6234 AU, Avg dist: 2.6234 AU, Max Dist: 2.6234 AU
+
+Step: 270 Actual (-0.7390 AU, -0.5605 AU)  Predicted: (-0.8435 AU, -0.7754 AU)
+  Difference = 0.2389 AU
+  Gravity Magnitude=0.0004828154714009038
+1000 Particles, Min dist: 0.2389 AU, Avg dist: 0.2389 AU, Max Dist: 0.2389 AU
+
+Step: 271 Actual (-0.6619 AU, -0.6501 AU)  Predicted: (0.3282 AU, -2.9366 AU)
+  Difference = 2.4916 AU
+  Gravity Magnitude=0.0005199647897078026
+1000 Particles, Min dist: 2.4916 AU, Avg dist: 2.4916 AU, Max Dist: 2.4916 AU
+
+Step: 272 Actual (-0.5742 AU, -0.7292 AU)  Predicted: (0.2869 AU, -3.0471 AU)
+  Difference = 2.4727 AU
+  Gravity Magnitude=0.0005606878004276353
+1000 Particles, Min dist: 2.4727 AU, Avg dist: 2.4727 AU, Max Dist: 2.4727 AU
+
+Step: 273 Actual (-0.4771 AU, -0.7965 AU)  Predicted: (-0.3454 AU, -0.7411 AU)
+  Difference = 0.1428 AU
+  Gravity Magnitude=0.0006054388180838028
+1000 Particles, Min dist: 0.1428 AU, Avg dist: 0.1428 AU, Max Dist: 0.1428 AU
+
+Step: 274 Actual (-0.3723 AU, -0.8509 AU)  Predicted: (-0.3872 AU, -0.7363 AU)
+  Difference = 0.1155 AU
+  Gravity Magnitude=0.0006547627869200317
+1000 Particles, Min dist: 0.1155 AU, Avg dist: 0.1155 AU, Max Dist: 0.1155 AU
+
+Step: 275 Actual (-0.2614 AU, -0.8915 AU)  Predicted: (-0.4057 AU, -0.9495 AU)
+  Difference = 0.1555 AU
+  Gravity Magnitude=0.0007093201899468825
+1000 Particles, Min dist: 0.1555 AU, Avg dist: 0.1555 AU, Max Dist: 0.1555 AU
+
+Step: 276 Actual (-0.1464 AU, -0.9177 AU)  Predicted: (1.6365 AU, 1.0544 AU)
+  Difference = 2.6585 AU
+  Gravity Magnitude=0.0007699197939392388
+1000 Particles, Min dist: 2.6585 AU, Avg dist: 2.6585 AU, Max Dist: 2.6585 AU
+
+Step: 277 Actual (-0.0290 AU, -0.9291 AU)  Predicted: (0.6098 AU, -2.9170 AU)
+  Difference = 2.0880 AU
+  Gravity Magnitude=0.0008375614654012163
+1000 Particles, Min dist: 2.0880 AU, Avg dist: 2.0880 AU, Max Dist: 2.0880 AU
+
+Step: 278 Actual (0.0889 AU, -0.9255 AU)  Predicted: (0.2094 AU, -0.9507 AU)
+  Difference = 0.1230 AU
+  Gravity Magnitude=0.0009134914979990987
+1000 Particles, Min dist: 0.1230 AU, Avg dist: 0.1230 AU, Max Dist: 0.1230 AU
+
+Step: 279 Actual (0.2054 AU, -0.9070 AU)  Predicted: (0.0928 AU, -0.9376 AU)
+  Difference = 0.1167 AU
+  Gravity Magnitude=0.0009992731162802916
+1000 Particles, Min dist: 0.1167 AU, Avg dist: 0.1167 AU, Max Dist: 0.1167 AU
+
+Step: 280 Actual (0.3185 AU, -0.8738 AU)  Predicted: (3.7646 AU, 0.2478 AU)
+  Difference = 3.6240 AU
+  Gravity Magnitude=0.001096875580130939
+1000 Particles, Min dist: 3.6240 AU, Avg dist: 3.6240 AU, Max Dist: 3.6240 AU
+
+Step: 281 Actual (0.4265 AU, -0.8266 AU)  Predicted: (-4.1790 AU, 2.6932 AU)
+  Difference = 5.7966 AU
+  Gravity Magnitude=0.0012087873930179554
+1000 Particles, Min dist: 5.7966 AU, Avg dist: 5.7966 AU, Max Dist: 5.7966 AU
+
+Step: 282 Actual (0.5277 AU, -0.7661 AU)  Predicted: (0.4781 AU, -0.7094 AU)
+  Difference = 0.0753 AU
+  Gravity Magnitude=0.0013381629698813533
+1000 Particles, Min dist: 0.0753 AU, Avg dist: 0.0753 AU, Max Dist: 0.0753 AU
+
+Step: 283 Actual (0.6203 AU, -0.6933 AU)  Predicted: (0.6755 AU, -0.6669 AU)
+  Difference = 0.0611 AU
+  Gravity Magnitude=0.001489017153555245
+1000 Particles, Min dist: 0.0611 AU, Avg dist: 0.0611 AU, Max Dist: 0.0611 AU
+
+Step: 284 Actual (0.7030 AU, -0.6093 AU)  Predicted: (2.0535 AU, -2.3530 AU)
+  Difference = 2.2055 AU
+  Gravity Magnitude=0.0016664865142705643
+1000 Particles, Min dist: 2.2055 AU, Avg dist: 2.2055 AU, Max Dist: 2.2055 AU
+
+Step: 285 Actual (0.7744 AU, -0.5155 AU)  Predicted: (4.1504 AU, -3.9467 AU)
+  Difference = 4.8136 AU
+  Gravity Magnitude=0.0018771783334431474
+1000 Particles, Min dist: 4.8136 AU, Avg dist: 4.8136 AU, Max Dist: 4.8136 AU
+
+Step: 286 Actual (0.8333 AU, -0.4134 AU)  Predicted: (0.6438 AU, -1.9116 AU)
+  Difference = 1.5102 AU
+  Gravity Magnitude=0.002129624660107873
+1000 Particles, Min dist: 1.5102 AU, Avg dist: 1.5102 AU, Max Dist: 1.5102 AU
+
+Step: 287 Actual (0.8787 AU, -0.3046 AU)  Predicted: (1.1539 AU, -2.6252 AU)
+  Difference = 2.3369 AU
+  Gravity Magnitude=0.0024348425851837964
+1000 Particles, Min dist: 2.3369 AU, Avg dist: 2.3369 AU, Max Dist: 2.3369 AU
+
+Step: 288 Actual (0.9101 AU, -0.1910 AU)  Predicted: (0.9732 AU, -0.3100 AU)
+  Difference = 0.1348 AU
+  Gravity Magnitude=0.0028069531983054698
+1000 Particles, Min dist: 0.1348 AU, Avg dist: 0.1348 AU, Max Dist: 0.1348 AU
+
+Step: 289 Actual (0.9267 AU, -0.0742 AU)  Predicted: (0.9637 AU, -0.0812 AU)
+  Difference = 0.0376 AU
+  Gravity Magnitude=0.003263683327965884
+1000 Particles, Min dist: 0.0376 AU, Avg dist: 0.0376 AU, Max Dist: 0.0376 AU
+
+Step: 290 Actual (0.9285 AU, 0.0437 AU)  Predicted: (0.0150 AU, -2.1520 AU)
+  Difference = 2.3781 AU
+  Gravity Magnitude=0.0038262646643070007
+1000 Particles, Min dist: 2.3781 AU, Avg dist: 2.3781 AU, Max Dist: 2.3781 AU
+
+Step: 291 Actual (0.9152 AU, 0.1609 AU)  Predicted: (-3.3477 AU, -0.8048 AU)
+  Difference = 4.3710 AU
+  Gravity Magnitude=0.004517564275471621
+1000 Particles, Min dist: 4.3710 AU, Avg dist: 4.3710 AU, Max Dist: 4.3710 AU
+
+Step: 292 Actual (0.8872 AU, 0.2756 AU)  Predicted: (3.6817 AU, 0.7622 AU)
+  Difference = 2.8366 AU
+  Gravity Magnitude=0.005355975672271985
+1000 Particles, Min dist: 2.8366 AU, Avg dist: 2.8366 AU, Max Dist: 2.8366 AU
+
+Step: 293 Actual (0.8448 AU, 0.3857 AU)  Predicted: (2.1022 AU, 3.4343 AU)
+  Difference = 3.2977 AU
+  Gravity Magnitude=0.006340750301465562
+1000 Particles, Min dist: 3.2977 AU, Avg dist: 3.2977 AU, Max Dist: 3.2977 AU
+
+Step: 294 Actual (0.7887 AU, 0.4897 AU)  Predicted: (0.7017 AU, 3.5320 AU)
+  Difference = 3.0436 AU
+  Gravity Magnitude=0.007424105973533226
+1000 Particles, Min dist: 3.0436 AU, Avg dist: 3.0436 AU, Max Dist: 3.0436 AU
+
+Step: 295 Actual (0.7199 AU, 0.5857 AU)  Predicted: (-0.3524 AU, -2.5352 AU)
+  Difference = 3.2999 AU
+  Gravity Magnitude=0.00847409026492186
+1000 Particles, Min dist: 3.2999 AU, Avg dist: 3.2999 AU, Max Dist: 3.2999 AU
+
+Step: 296 Actual (0.6395 AU, 0.6722 AU)  Predicted: (-1.0261 AU, 2.3525 AU)
+  Difference = 2.3659 AU
+  Gravity Magnitude=0.009260709013210846
+1000 Particles, Min dist: 2.3659 AU, Avg dist: 2.3659 AU, Max Dist: 2.3659 AU
+
+Step: 297 Actual (0.5486 AU, 0.7478 AU)  Predicted: (0.8379 AU, 3.5691 AU)
+  Difference = 2.8361 AU
+  Gravity Magnitude=0.009527541730563147
+1000 Particles, Min dist: 2.8361 AU, Avg dist: 2.8361 AU, Max Dist: 2.8361 AU
+
+Step: 298 Actual (0.4488 AU, 0.8113 AU)  Predicted: (2.1269 AU, -3.5819 AU)
+  Difference = 4.7027 AU
+  Gravity Magnitude=0.009153350603944782
+1000 Particles, Min dist: 4.7027 AU, Avg dist: 4.7027 AU, Max Dist: 4.7027 AU
+
+Step: 299 Actual (0.3418 AU, 0.8615 AU)  Predicted: (3.3595 AU, 2.6459 AU)
+  Difference = 3.5058 AU
+  Gravity Magnitude=0.008254697687685636
+1000 Particles, Min dist: 3.5058 AU, Avg dist: 3.5058 AU, Max Dist: 3.5058 AU
+
+Step: 300 Actual (0.2292 AU, 0.8978 AU)  Predicted: (2.6162 AU, -2.2915 AU)
+  Difference = 3.9837 AU
+  Gravity Magnitude=0.007097727070528763
+1000 Particles, Min dist: 3.9837 AU, Avg dist: 3.9837 AU, Max Dist: 3.9837 AU
+test_case01 (__main__.PartATestCase) Traceback (most recent call last):
+  File "/home/diwenliu/Robotic/Solar_System__Particle_Filters_export/testing_suite_full.py", line 1123, in test_case01
+    self.run_with_params(1, self.params, self.test_method, self.student_method)
+  File "/home/diwenliu/Robotic/Solar_System__Particle_Filters_export/testing_suite_full.py", line 1093, in run_with_params
+    self.assertTrue(planet_found, NOT_FOUND.format(test_params['part'],
+AssertionError: False is not true : Part A - Test Case 1: Time limit reached: You didn't localize the object quick enough. You took 300 step(s) which exceeded the 300 allowable step(s).
+
+Successes: 0
+Failures: 1
+
+====================
+Score Part A: 0.0/70.0
+Score Part B: 0.0/30.0
+
+====================
+Overall Score: 0.0

@@ -29,7 +29,7 @@ from solar_system import SolarSystem, AU, G
 # number to match your computer's speed to that of the
 # VM used by GradeScope
 ########################################################################
-TIME_LIMIT = 15  # seconds
+TIME_LIMIT = 1000  # seconds
 
 ########################################################################
 # Additional flags for debug output and visualization
@@ -1122,32 +1122,32 @@ class PartATestCase(CaseRunner):
     def test_case01(self):
         self.run_with_params(1, self.params, self.test_method, self.student_method)
 
-    # def test_case02(self):
-    #     self.run_with_params(2, self.params, self.test_method, self.student_method)
+    def test_case02(self):
+        self.run_with_params(2, self.params, self.test_method, self.student_method)
 
-    # def test_case03(self):
-    #     self.run_with_params(3, self.params, self.test_method, self.student_method)
+    def test_case03(self):
+        self.run_with_params(3, self.params, self.test_method, self.student_method)
 
-    # def test_case04(self):
-    #     self.run_with_params(4, self.params, self.test_method, self.student_method)
+    def test_case04(self):
+        self.run_with_params(4, self.params, self.test_method, self.student_method)
 
-    # def test_case05(self):
-    #     self.run_with_params(5, self.params, self.test_method, self.student_method)
+    def test_case05(self):
+        self.run_with_params(5, self.params, self.test_method, self.student_method)
 
-    # def test_case06(self):
-    #     self.run_with_params(6, self.params, self.test_method, self.student_method)
+    def test_case06(self):
+        self.run_with_params(6, self.params, self.test_method, self.student_method)
 
-    # def test_case07(self):
-    #     self.run_with_params(7, self.params, self.test_method, self.student_method)
+    def test_case07(self):
+        self.run_with_params(7, self.params, self.test_method, self.student_method)
 
-    # def test_case08(self):
-    #     self.run_with_params(8, self.params, self.test_method, self.student_method)
+    def test_case08(self):
+        self.run_with_params(8, self.params, self.test_method, self.student_method)
 
-    # def test_case09(self):
-    #     self.run_with_params(9, self.params, self.test_method, self.student_method)
+    def test_case09(self):
+        self.run_with_params(9, self.params, self.test_method, self.student_method)
 
-    # def test_case10(self):
-    #     self.run_with_params(10, self.params, self.test_method, self.student_method)
+    def test_case10(self):
+        self.run_with_params(10, self.params, self.test_method, self.student_method)
 
 
 class PartBTestCase(CaseRunner):

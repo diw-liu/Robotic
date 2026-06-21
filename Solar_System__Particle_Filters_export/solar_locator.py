@@ -31,6 +31,47 @@ from body import *
 from solar_system import *
 from satellite import *
 
+N = 1000
+sigma = 1e-7
+sigma_par = 1e-5 * AU
+sigma_perp = (1/3) * sigma_par
+sigma_orient = 0.05
+
+class Particle():
+    def __init__(self, source=None):
+        if source is None:
+            self.x = (random.random() * 8 - 4) * AU 
+            self.y = (random.random() * 8 - 4) * AU 
+            self.orientation = (atan2(self.y, self.x) + pi / 2) % (2.0 * pi)
+        else:
+            self.x = source.x
+            self.y = source.y
+            self.orientation = source.orientation
+
+    def move(self, distance, steering):
+        # actual_distance = distance + random.gauss(0, 0.0005 * AU)
+        # actual_steering = steering + random.gauss(0, 0.01)
+        beta = (distance * tan(steering)) / 10.2
+        self.orientation = (self.orientation + beta) % (2.0 * pi)
+        self.x = self.x + (distance * cos(self.orientation))
+        self.y = self.y + (distance * sin(self.orientation))
+
+    def fuzz(self):
+        # dpar = random.gauss(0, sigma_par)
+        # dperp = random.gauss(0, sigma_perp)
+        # self.x += dpar * cos(self.orientation) - dperp * sin(self.orientation)
+        # self.y += dpar * sin(self.orientation) + dperp * cos(self.orientation)
+        # self.orientation = (self.orientation + random.gauss(0, sigma_orient)) % (2.0 * pi)
+        distance = random.gauss(0, 1e-7) * AU
+        self.x += distance * cos(self.orientation)
+        self.y += distance * sin(self.orientation)
+        self.orientation = (self.orientation + random.gauss(0, 0.05)) % (2.0 * pi)
+        
+    def getCoordinate(self):
+        return (self.x, self.y)
+
+    def clone(self):
+        return Particle(source=self)
 
 def estimate_next_pos(gravimeter_measurement, get_theoretical_gravitational_force_at_point, distance, steering, other=None):
     """
@@ -62,18 +103,54 @@ def estimate_next_pos(gravimeter_measurement, get_theoretical_gravitational_forc
     # time.sleep(1)  # uncomment to pause for the specified seconds each timestep
 
     # example of how to get the gravity magnitude at a point in the solar system:
-    gravity_magnitude = get_theoretical_gravitational_force_at_point(-1*AU, 1*AU)
+    # gravity_magnitude = get_theoretical_gravitational_force_at_point(-1*AU, 1*AU)
 
-    # TODO - remove this canned answer which makes this template code
-    # pass one test case once you start to write your solution....
-    xy_estimate = (139048139368.39096, -2225218287.6720667)
+    # # TODO - remove this canned answer which makes this template code
+    # # pass one test case once you start to write your solution....
+    # xy_estimate = (139048139368.39096, -2225218287.6720667)
 
-    # You may optionally also return a list of (x,y,h) points that you would like
-    # the PLOT_PARTICLES=True visualizer to plot for visualization purposes.
-    # If you include an optional third value, it will be plotted as the heading
-    # of your particle.
-    optional_points_to_plot = [(1*AU, 1*AU), (2*AU, 2*AU), (3*AU, 3*AU)]  # Sample (x,y) to plot
-    optional_points_to_plot = [(1*AU, 1*AU, 0.5), (2*AU, 2*AU, 1.8), (3*AU, 3*AU, 3.2)]  # (x,y,heading)
+    # # You may optionally also return a list of (x,y,h) points that you would like
+    # # the PLOT_PARTICLES=True visualizer to plot for visualization purposes.
+    # # If you include an optional third value, it will be plotted as the heading
+    # # of your particle.
+    # optional_points_to_plot = [(1*AU, 1*AU), (2*AU, 2*AU), (3*AU, 3*AU)]  # Sample (x,y) to plot
+    # optional_points_to_plot = [(1*AU, 1*AU, 0.5), (2*AU, 2*AU, 1.8), (3*AU, 3*AU, 3.2)]  # (x,y,heading)
+
+    if other == None:
+        other = []
+        while len(other) < N:
+            p = Particle()
+            if abs(get_theoretical_gravitational_force_at_point(p.x, p.y) - gravimeter_measurement) / gravimeter_measurement < 0.02:
+                other.append(p)
+    particles = other
+
+    w = []
+    for i in range(N):
+        error_force = abs(get_theoretical_gravitational_force_at_point(particles[i].x, particles[i].y) - gravimeter_measurement)
+        weight = exp((- (error_force ** 2) / (2 * sigma ** 2)))
+        w.append(weight)
+
+    p1 = []
+    idx = int(random.random() * N)
+    beta = 0.0
+    mw = max(w)
+    for i in range(N):
+        beta += random.random() * 2.0 * mw
+        while beta > w[idx]:
+            beta -= w[idx]
+            idx = (idx + 1) % N
+        p1.append(particles[idx].clone())
+    particles = p1
+
+    for particle in particles:
+        particle.move(distance, steering)
+        particle.fuzz()
+    other = particles
+    
+    sum_x = sum(part.x for part in particles)
+    sum_y = sum(part.y for part in particles)
+    xy_estimate = (sum_x / N, sum_y / N)
+    optional_points_to_plot = [(part.x, part.y, part.orientation) for part in particles]
 
     return xy_estimate, other, optional_points_to_plot
 
@@ -125,5 +202,5 @@ def next_angle(solar_system, percent_illuminated_measurements, percent_illuminat
 
 def who_am_i():
     # Please specify your GT login ID in the whoami variable (ex: jsmith226).
-    whoami = ''
+    whoami = 'dliu449'
     return whoami

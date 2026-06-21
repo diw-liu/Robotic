@@ -1,0 +1,470 @@
+================================================================================
+SOLAR SYSTEM / PARTICLE FILTERS - PROJECT MEGA-THREAD (CLEANED LOG)
+================================================================================
+
+This is a single mega-thread to keep questions and discussion about this topic
+organized and easy to find.
+
+Reminder (per Forum Etiquette #2):
+  - Search all existing threads before posting; your question may already be
+    answered.
+  - Answer questions when you know the answer.
+  - If you solve a problem you posted about, share the solution.
+  - Mark follow-ups as "Resolved" once answered. A TA may mark a post resolved
+    if it appears answered; if that was premature, reopen it and follow up.
+
+
+================================================================================
+THREAD 1 - Dead link: "Roughening Methods"            [RESOLVED]
+================================================================================
+
+Tyler Scott Yankee (3w):
+  The link given as "Roughening Methods" in the project description PDF appears
+  to be dead:
+  https://bisite.usal.es/es/archivos/roughening_methods_to_prevent_sample.pdf
+
+John Liu (3w):
+  Thanks for flagging. I never visited that resource, but it may be the same as:
+  https://arxiv.org/pdf/1306.3875  -- @Jay?
+
+Serena S Lei (3w):
+  John's new link is correct. I will update the PDF link.
+
+Tyler Scott Yankee (3w):
+  Thanks!
+
+
+================================================================================
+THREAD 2 - Blank Gradescope results / 0.0/100        [RESOLVED]
+================================================================================
+
+Fanny Martinez (2w):
+  I completed Part A and submitted spaceship.py, but the Gradescope Results tab
+  is completely blank and shows 0.0/100. My code runs locally with a score of
+  65%. Is this a grader issue?
+
+John Liu (2w):
+  Please review FAQ #3 (the relevant entry) for why this happens. You're not the
+  only one, so we'll look into adding a clearer error message in the future.
+
+Fanny Martinez (2w):
+  Thank you. I was going crazy. How many submissions do I have? 40?
+
+Jacqueline Chan (2w) [replying to Fanny Martinez]:
+  Please review FAQ #3, in particular the relevant entry.
+
+Fanny Martinez (2w) [replying to Jacqueline Chan]:
+  Thank you!
+
+
+================================================================================
+THREAD 3 - Broken Canvas link on assignment page     [RESOLVED]
+================================================================================
+
+Jonathan David Foss (2w):
+  Heads up: the assignment-page link
+  https://gatech.instructure.com/courses/526610/files/folder/Projects/Particle%20Filters
+  shows as broken in Canvas. I can still reach the files through the project
+  directory, but wanted you to know.
+
+John Liu (2w):
+  Just fixed it. Thank you.
+
+
+================================================================================
+THREAD 4 - Part A tips & lessons learned (10/10)      [RESOLVED]
+================================================================================
+
+Alejandro Castro (2w):
+  Working solution submitted, 10/10 on Gradescope (still needs some tuning).
+  Total time on Part A: ~6-8 hours. Sharing thoughts.
+
+  Resources used:
+    - Start with the project PDF, then go through the module lessons with it in
+      mind.
+    - Canvas has last year's walkthrough (an updated one is expected next week).
+    - The Particle Filter Tutorial gives insight into how things tie together
+      and has a few project-relevant tidbits.
+    - The Particle Filter Visual Guide is excellent for understanding what your
+      step 0 should look like and the next crucial steps.
+
+  Lessons learned:
+    - I started close to the lecture implementation. For setting up satellites,
+      the heading is NOT random: the project states it always goes
+      counterclockwise to the sun. Stick to the basics for first setup.
+    - Watch your sigma values in the measurement function. Lecture values assume
+      a very different scale than this project. The visual guide helps here.
+    - Using the visual guide you can verify step 0 before implementing movement.
+      Every particle should point in the same direction around the sun; yours
+      should behave similarly.
+    - Everything is in astronomical units (AU); adjust values accordingly. I had
+      early issues from not accounting for AU in some calculations.
+    - Test your movement function with a single particle placed close to the
+      satellite to confirm it matches the orbit. The testing_suite file has the
+      per-test-case locations. If you overlap it, stop the code from exiting on
+      success (or return a static xy_estimate) so you can keep watching it move.
+    - The measurement function can be tuned beyond sigma. Lecture used prob=1.0;
+      I tried increasing it for higher variance. (Update: not really needed --
+      better results came from tuning sigma more carefully.) The testing_suite
+      file has example noise values that make a good benchmark.
+    - I started by using satellites as particles, then switched (per the
+      walkthrough) to a simple list with only the needed data: avoids deep-copy
+      issues, faster, easier to manage.
+
+  Fancy stuff that isn't really needed:
+    - Dynamic particle count: functions exist to assess particle quality and
+      grow/shrink the count. Works, but unnecessary. I followed the walkthrough
+      and used just two sizes: a large one for the first step, a smaller one
+      from step two onward.
+    - Dynamic fuzzy offsets: use min/max particle values to scale fuzz amount
+      (more fuzz at higher uncertainty, less when closing in). Works, but
+      unnecessary. I used a static percentage to fuzz X particles per run.
+    - Selective fuzzing: noted as unneeded in the walkthrough. It selects
+      particles to fuzz by a metric (e.g., lowest weights) and usually requires
+      an expensive sort. I didn't attempt it; I use a random threshold to decide
+      which particles to fuzz.
+
+Dhaval Lokagariwar (58m):
+  Did you use sigma values from the test cases, or your own values too?
+
+Alejandro Castro (11m):
+  I started with my own, which worked for most cases, but the scale took effort
+  to grasp and I struggled to find something that worked across all tests. I
+  ended up closer to the higher values from the test cases, but still tried a
+  few options around those numbers.
+
+
+================================================================================
+THREAD 5 - Particles clumping randomly / weighting    [RESOLVED]
+================================================================================
+
+Austin Lane Turner (2w):
+  Debugging for hours; I think my weighting function is off. I take the absolute
+  value of (real gravimeter measurement - particle's post-movement noisy sensor
+  reading), then use the lecture Gauss function to get a probability. I've tried
+  sigma from very large (~1 AU) to very small (0.01) and get clumps everywhere
+  with no relation to the sensor readings.
+
+  My only thought: lectures used distance as the measurement and this is a
+  velocity, so maybe abs-after-subtraction just doesn't work here. Any help
+  appreciated -- I've been stuck on this clumping behavior for a while.
+
+Tyler Scott Yankee (1w):
+  Try going smaller with sigma, at least in my experience. That weighting sounds
+  reasonable!
+
+John Liu (1w):
+  Yes, what Tyler said. BTW, please do not share sigma values, folks.
+
+Austin Lane Turner (1w):
+  Will try that, Tyler. And sorry -- I'll keep it more vague in the future!
+
+Michael A Corbosiero (1w) [replying to Austin Lane Turner]:
+  Austin, I checked Gradescope -- looks like you got past the issue.
+  Congratulations! I'll mark this resolved.
+
+Austin Lane Turner (6d) [replying to Michael A Corbosiero]:
+  Yes! Should have closed the loop -- it was definitely my sigma values!
+
+Alejandro Castro (1w):
+  The local testing suite file has noise values for the different test cases;
+  they gave me a good benchmark of what we're looking for.
+
+
+================================================================================
+THREAD 6 - Off-center sun & orientation divergence     [RESOLVED]
+================================================================================
+
+Dipti Vijay Motwani (6d):
+  The walkthrough says we can assume the satellite's orbit center is (0,0) for
+  initializing particle orientation. With this, my single-particle bicycle-model
+  unit test works for test case 1 (sun at [0,0]) -- one particle at the
+  satellite location, no resampling/fuzzing, tracks the satellite exactly. But
+  the same test fails for case 3 because the sun is off-center: after ~50 steps
+  the particle diverges, since a slightly wrong initial orientation can't be
+  corrected.
+
+  I revisited this because my full filter (with resampling/fuzzing) fails case 8
+  due to clear divergence. My sigma/fuzzing tuning looks fine vs. the visual
+  guide, but the orientation mismatch prevents the cluster from being corrected
+  after divergence.
+
+  One fix might be to also fuzz orientation (I currently only fuzz x/y). But am I
+  missing something about using the actual sun location to initialize
+  orientation? My understanding: we don't have access to the solar_system object
+  in Part A, so we can't use the true sun location to initialize orientation.
+  Correct?
+
+John Liu (6d):
+  - "Assume orbit center is (0,0) for initializing orientation." -- Correct.
+  - "Single-particle test works for case 1." -- Perfect!
+  - "Same test fails for case 3 (off-center sun)." -- Expected. The single-
+    particle bicycle test only works if the center is at (0,0) (unless you
+    modify your code) and if you also know the actual satellite's start position.
+  - "Full filter fails case 8 due to divergence." -- If you fail only one or two
+    cases and pass the rest, it's likely tuning. Remember there's more to tune
+    than sigma: initial particle count, the count you step down to, the percent
+    of particles you fuzz, the fuzz amounts in x and y, and (if used) the
+    magnitude of orientation fuzzing.
+  - "Maybe fuzz orientation too." -- Yes, see above.
+  - "Can't use the true sun location in Part A?" -- You're not missing anything
+    here, unless you're doing something whacky.
+
+  Aside -- two traps some people hit (probably not your issue if you fail only
+  one or two cases, but useful for others):
+    Trap 1: Aliasing. Discussed in project walkthrough #113.
+    Trap 2 (not explicitly called out in the walkthrough): In the PS3 solution
+    video for "4. Circular Motion (Answer)" (~1:11), Sebastian adds a
+    conditional check for a "tolerance" to approximate straight-line motion. Ask
+    yourself: does the satellite ever travel in anything like a straight line? If
+    not, an unwise "tolerance" value can hurt you badly -- and you may not need
+    the check at all.
+
+Dipti Vijay Motwani (6d):
+  Thanks. Good to confirm the case-3 behavior is expected. Adding orientation
+  fuzzing did help. Thanks for the two traps -- that makes sense; I'm not using
+  the straight-line conditional check.
+
+
+================================================================================
+THREAD 7 - Tips: order of operations & particle placement   [RESOLVED]
+================================================================================
+
+Andrew Hoffer (6d):
+  A few tips. I got most local sample cases (didn't tune local very hard) but
+  passed all Gradescope cases.
+    - Focus on HOW you implement the method. After hours of fruitless tuning, I
+      realized my "order of operations" was off. Understand TODAY's data vs.
+      TOMORROW's data; don't run today's operations with estimated data for
+      tomorrow.
+    - Smart particle placement made tuning much easier. I started with random
+      placement, but the given data lets you place particles using good
+      estimations (math and physics). You're given a lot you can leverage.
+    - Take breaks; try new things when tuning.
+    - Gradescope gives lots of submissions -- use them!
+
+Alejandro Castro (6d):
+  Agreed on placement -- random worked poorly for me too. It can still pass but
+  needs tighter tuning. I didn't do anything fancy; just an evenly spaced grid.
+
+Andrew Hoffer (5d):
+  Without smart placement I often had no particles near the ship, which forced
+  fine-tuning and overcorrections, or non-convergence (particle filters love
+  initial conditions where particles are near the object). You could flood the
+  sim with tens of thousands of particles, but performance tanks when one sim day
+  is ~0.05s and the processor can't handle that many.
+
+  Another big win: tuning different parameters for different scenarios (e.g.,
+  different sigma values per scenario). I avoided this at first assuming one set
+  would work, but it was too frustrating; implementing it saved a lot of pain.
+
+Alejandro Castro (5d) [replying to Andrew Hoffer]:
+  Interesting -- I use static values for everything. I did base my best sigma
+  values on the test cases (my initial guesses were lacking). I can see how a
+  dynamic approach could work.
+
+John Liu (5d) [replying to Alejandro Castro]:
+  There are many paths to a working solution. Dynamic anything is not required.
+  Edit: other than stepping down the particle count after the first time step,
+  if you count that as "dynamic."
+
+Andrew Hoffer (5d) [replying to Alejandro Castro]:
+  Mine isn't truly "dynamic" (values don't change during the sim); I set
+  different initial values per discrete scenario, strategically. Not because one
+  set didn't work, but because some sets passed certain scenarios and then broke
+  them after re-tuning -- a balancing act. Defining parameters per scenario let
+  me "turn the dial" for the most important parameters instead of forcing one
+  group of settings for all. Understanding your parameters, their importance, and
+  how to fix a problematic sim helps. My engineering approach: "These scenarios
+  differ -- how can I group them in state space and tune the most 'alike' ones
+  with a similar design?"
+
+
+================================================================================
+THREAD 8 - Single-particle motion model questions      [RESOLVED]
+================================================================================
+
+Ethan Harpster (3d):
+  I'm validating my motion model by placing one particle directly on the
+  satellite. Are we given the satellite's orientation, or do we compute it? Also,
+  is the satellite distance we're given the distance traveled around the sun in
+  one timestep?
+
+Jason Singh Sodhi (3d):
+  My understanding:
+    - We compute orientation using the bicycle model from lectures.
+    - Sort of. The given distance is the motion command telling the satellite how
+      far to move in one timestep. Also, the sun may not be at (0,0), so moving a
+      particle may not trace a perfect circle around the sun.
+  TAs/staff, please correct me if I'm wrong.
+
+John Liu (3d):
+  Ethan is asking about the single-particle motion test from the walkthrough
+  (Jason is speaking more big-picture). From the single-particle test
+  perspective:
+    - "Given orientation or compute it?" -- You initialize it with basic
+      geometry (covered in the walkthrough). arctan2 is your friend, but add a
+      little something since the particle's quadrant matters. (The test suite
+      code hints at what this looks like.)
+    - "Is the distance the per-timestep travel?" -- Not sure what "around the
+      sun" means exactly. See the docstrings and the favorite slide from the
+      "Kinematic Bicycle Model: 101" lecture. Use this distance plus the other
+      info to apply the bicycle motion model to your single particle. Done right,
+      it tracks directly on the satellite for test case 1 (no noise, sun center
+      at (0,0)).
+
+Michael A Corbosiero (3d):
+  You can look in testing_suite_full.py to see how the distance value is
+  computed.
+
+
+================================================================================
+THREAD 9 - Part A working (8/10), tips                 [RESOLVED]
+================================================================================
+
+Jason Singh Sodhi (3d):
+  Part A working: passed 8/10 test cases for a full score on Gradescope. Tips:
+    - It seems like a lot at first; break it into the steps from the project
+      outline and walkthrough. A lot clicked once I started coding. Begin with a
+      motion function and build a perfect single-particle model for test case 1.
+    - Lecture code is more complex than needed (e.g., 4 measurements there vs. a
+      single measurement here). Use only what's necessary from the lecture code.
+    - Start with many particles to cover the satellite, then reduce to improve
+      accuracy/speed. You can do this iteratively, but I only reduced once.
+    - Don't overcomplicate weighting -- a single static sigma in line with the
+      test cases works well.
+    - Measurement noise, motion noise, elliptical motion, and an off-center sun
+      can all be handled by properly implemented fuzzing. A vanilla bicycle model
+      worked fine; no fancy motion model needed.
+    - Much of this is reinforcement of others' advice. Good luck!
+
+
+================================================================================
+THREAD 10 - Fuzzing parallel vs perpendicular          [RESOLVED]
+================================================================================
+
+Ajit Sugrim (2d):
+  For anyone stuck between "basically working" and "scoring well": one TA tip was
+  necessary for me. When they mentioned fuzzing differently in x and y, it seemed
+  silly since we move in a circle. But I couldn't get good results without
+  fuzzing differently parallel vs. perpendicular to each particle's orientation.
+  In hindsight that makes sense: more uncertainty along the direction of motion
+  than perpendicular to it. Even so, it took a lot of tuning.
+
+Andrew Hoffer (22h):
+  My workaround was different initialization parameters per scenario, hard-coded
+  and carried through the whole sim. The info you get at the start is enough to
+  intelligently split scenarios for tuning and to place particles well. Avoiding
+  one static parameter set makes tuning much easier -- set dials per scenario
+  instead of forcing one group of settings for all. I won't go into detail (class
+  policy), but I passed all 10 local and all Gradescope cases using the initial
+  info for smart placement. Hint: you're given a lot of info each round that's
+  essential for localization and used downstream, so use it for initial placement
+  and parameter setup too.
+
+
+================================================================================
+THREAD 11 - Scoring: Part A cap                        [RESOLVED]
+================================================================================
+
+Aditya Yogananda (2d):
+  Scoring question. The PDF says we need 15/20 cases for 100. Does 10/10 on Part
+  A + 5/10 on Part B work? I see no score difference between 7/10 and 8/10 on
+  Part A -- is Part A capped at 70?
+
+John Liu (2d):
+  Part A is capped at 70.
+
+
+================================================================================
+THREAD 12 - Raising minimum particle count            [RESOLVED]
+================================================================================
+
+Anthony D Glad (2d):
+  Late to the Part A tips, but: I was struggling to optimize, then just raised
+  the minimum number of particles I support. I went from failing 4-8 cases
+  (depending on minor tweaks) to passing all 10 locally and on Gradescope. More
+  data points help when averaging a location, so keep your minimum particle count
+  decent.
+
+
+================================================================================
+THREAD 13 - Particles won't cluster (aliasing)         [RESOLVED]
+================================================================================
+
+Ethan Harpster (18h):
+  My particles don't cluster; they keep orbiting the planets. I suspected
+  fuzzing, but manually plotting a single particle with my fuzzing function looks
+  correct. I then checked resampling, but I'm using the same resampling wheel as
+  in lecture. Other common pitfalls?
+
+John Liu (7h):
+  Most common Part A pitfalls historically:
+    - Ignoring the orientation of newly initialized particles.
+    - Incorrectly assigning importance weights:
+        * Not using the Gaussian probability function correctly.
+        * Forcing a square peg (gravimeter readings) into a round hole (four
+          physical landmarks).
+    - Aliasing issues (shallow copy vs. deep copy).
+    - Badly implemented fuzzing.
+    - Taking the road less travelled (different/combined step order, getting
+      fancy).
+    - Using Sebastian's conditional check for straight-line motion.
+
+Ethan Harpster (4h):
+  Ended up being an aliasing problem -- thanks!
+
+John Liu (3h) [replying to Ethan Harpster]:
+  Awesome that you figured it out. That one can be tricky!
+
+John Liu (7h):
+  "...manually plotted a single particle with my fuzzing function and it seems to
+  work as expected." -- I find this curious. What do you mean, and what are you
+  "expecting"?
+
+
+================================================================================
+THREAD 14 - optional_points_to_plot / debugging sigma  [UNRESOLVED]
+================================================================================
+
+Dhaval Lokagariwar (1h):
+  Confused about optional_points_to_plot -- what's its primary purpose? I'm
+  trying to debug my sigma values (the satellite position flickers in place for a
+  while) but can't get visual guidance. Hoping optional_points_to_plot helps.
+
+John Liu (1h):
+  Here's the relevant docstring. What's the source of confusion?
+
+John Liu (52m):
+  A little birdie tells me you got it working (as long as PLOT_PARTICLES = True
+  in testing_suite_full.py).
+
+John Liu (38m) [replying to John Liu]:
+  Also, see my adjacent post about Sebastian's "conditional check" -- you may
+  find it useful.
+
+
+================================================================================
+THREAD 15 - PSA: Sebastian's straight-line "tolerance" check   [RESOLVED]
+================================================================================
+
+John Liu (39m):
+  PSA: When coding your bicycle motion model, watch out for this inadvertent
+  trap. In Sebastian's PS3 Q4 solution ("4. Circular Motion (Answer)") he uses:
+
+      if abs(turn) < tolerance:
+          # approximate straight line motion
+
+  Don't blindly copy code without pausing to consider what it does. Ask yourself:
+    - What does this conditional check do?
+    - Is it appropriate given how the project's satellite behaves?
+    - What can go wrong with an ill-advised value for `tolerance`?
+
+
+================================================================================
+THREAD 16 - Computing weights with the Gaussian        [UNRESOLVED]
+================================================================================
+
+Dhaval Lokagariwar (9m):
+  Question about computing weights. In lectures it's done using the Gaussian
+  function in the Robot class. Is that the same approach expected in this project?
