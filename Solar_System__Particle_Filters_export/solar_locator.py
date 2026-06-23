@@ -32,10 +32,6 @@ from solar_system import *
 from satellite import *
 
 N = 1000
-sigma = 1e-7
-sigma_par = 1e-5 * AU
-sigma_perp = (1/3) * sigma_par
-sigma_orient = 0.05
 
 class Particle():
     def __init__(self, source=None):
@@ -49,23 +45,16 @@ class Particle():
             self.orientation = source.orientation
 
     def move(self, distance, steering):
-        # actual_distance = distance + random.gauss(0, 0.0005 * AU)
-        # actual_steering = steering + random.gauss(0, 0.01)
         beta = (distance * tan(steering)) / 10.2
         self.orientation = (self.orientation + beta) % (2.0 * pi)
         self.x = self.x + (distance * cos(self.orientation))
         self.y = self.y + (distance * sin(self.orientation))
 
-    def fuzz(self):
-        # dpar = random.gauss(0, sigma_par)
-        # dperp = random.gauss(0, sigma_perp)
-        # self.x += dpar * cos(self.orientation) - dperp * sin(self.orientation)
-        # self.y += dpar * sin(self.orientation) + dperp * cos(self.orientation)
-        # self.orientation = (self.orientation + random.gauss(0, sigma_orient)) % (2.0 * pi)
-        distance = random.gauss(0, 1e-7) * AU
+    def fuzz(self, distance_sigma, steering_sigma):
+        distance = random.gauss(0, distance_sigma) * AU
         self.x += distance * cos(self.orientation)
         self.y += distance * sin(self.orientation)
-        self.orientation = (self.orientation + random.gauss(0, 0.05)) % (2.0 * pi)
+        self.orientation = (self.orientation + random.gauss(0, steering_sigma)) % (2.0 * pi)
         
     def getCoordinate(self):
         return (self.x, self.y)
@@ -127,7 +116,7 @@ def estimate_next_pos(gravimeter_measurement, get_theoretical_gravitational_forc
     w = []
     for i in range(N):
         error_force = abs(get_theoretical_gravitational_force_at_point(particles[i].x, particles[i].y) - gravimeter_measurement)
-        weight = exp((- (error_force ** 2) / (2 * sigma ** 2)))
+        weight = exp((- (error_force ** 2) / (2 * 1e-7 ** 2)))
         w.append(weight)
 
     p1 = []
@@ -144,7 +133,7 @@ def estimate_next_pos(gravimeter_measurement, get_theoretical_gravitational_forc
 
     for particle in particles:
         particle.move(distance, steering)
-        particle.fuzz()
+        particle.fuzz(1e-7, 0.05)
     other = particles
     
     sum_x = sum(part.x for part in particles)
@@ -154,6 +143,13 @@ def estimate_next_pos(gravimeter_measurement, get_theoretical_gravitational_forc
 
     return xy_estimate, other, optional_points_to_plot
 
+def computeError(particle, percent_illuminated_measurements, percent_illuminated_sense_func):
+    x, y = particle.x, particle.y
+    percent_illuminated_sense = percent_illuminated_sense_func(x, y)
+    error = 0
+    for i in range(len(percent_illuminated_measurements)):
+        error += abs(percent_illuminated_sense[i] - percent_illuminated_measurements[i])
+    return error / len(percent_illuminated_measurements)
 
 def next_angle(solar_system, percent_illuminated_measurements, percent_illuminated_sense_func,
                distance, steering, other=None):
@@ -189,13 +185,51 @@ def next_angle(solar_system, percent_illuminated_measurements, percent_illuminat
             A list of tuples like (x,y,h) to plot for the visualization
     """
 
-    # At what angle to send an SOS message this timestep
-    bearing = 0.0
-    xy_estimate = (110172640485.32968, -66967324464.19617)
+    # # At what angle to send an SOS message this timestep
+    # bearing = 0.0
+    # xy_estimate = (110172640485.32968, -66967324464.19617)
 
-    # You may optionally also return a list of (x,y) or (x,y,h) points that
-    # you would like the PLOT_PARTICLES=True visualizer to plot.
-    optional_points_to_plot = [ (1*AU,1*AU), (2*AU,2*AU), (3*AU,3*AU) ]  # Sample plot points
+    # # You may optionally also return a list of (x,y) or (x,y,h) points that
+    # # you would like the PLOT_PARTICLES=True visualizer to plot.
+    # optional_points_to_plot = [ (1*AU,1*AU), (2*AU,2*AU), (3*AU,3*AU) ]  # Sample plot points
+    if other == None:
+        other = []
+        while len(other) < N:
+            p = Particle()
+            if computeError(p, percent_illuminated_measurements, percent_illuminated_sense_func) < 5:
+                other.append(p)
+    particles = other
+
+    w = []
+    for i in range(N):
+        error = computeError(particles[i], percent_illuminated_measurements, percent_illuminated_sense_func)
+        weight = exp((- (error ** 2) / (2 * 2 ** 2)))
+        w.append(weight)
+
+    p1 = []
+    idx = int(random.random() * N)
+    beta = 0.0
+    mw = max(w)
+    for i in range(N):
+        beta += random.random() * 2.0 * mw
+        while beta > w[idx]:
+            beta -= w[idx]
+            idx = (idx + 1) % N
+        p1.append(particles[idx].clone())
+    particles = p1
+
+    for particle in particles:
+        particle.move(distance, steering)
+        particle.fuzz(1e-7, 0.005)
+    other = particles
+    
+    sum_x = sum(part.x for part in particles)
+    sum_y = sum(part.y for part in particles)
+    xy_estimate = (sum_x / N, sum_y / N)
+    optional_points_to_plot = [(part.x, part.y, part.orientation) for part in particles]
+
+    home_planet_x, home_planet_y = solar_system.get_all_bodies()[-1].r
+    bearing = atan2(home_planet_y - xy_estimate[1], home_planet_x - xy_estimate[0])
 
     return bearing, xy_estimate, other, optional_points_to_plot
 
