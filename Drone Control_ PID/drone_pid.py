@@ -49,13 +49,13 @@ def pid_thrust(target_elevation, drone_elevation, tau_p=0, tau_d=0, tau_i=0, dat
 
     derviative_error = last_elevation - drone_elevation
     principal_error = target_elevation - drone_elevation
-    integral_error += principal_error
+    if not data.get('max_rpm_reached', False):
+        integral_error += principal_error
 
     thrust = tau_p * principal_error + tau_d * derviative_error + tau_i * integral_error
     data['integral_error'], data['last_elevation'] = integral_error, drone_elevation
 
     return thrust, data
-
 
 def pid_roll(target_x, drone_x, tau_p=0, tau_d=0, tau_i=0, data:dict() = {}):
     '''
@@ -95,7 +95,6 @@ def compute_error(hover_error, max_vel_allowed, drone_max_vel, max_osc_allowed, 
     if max_osc_allowed and total_osc > max_osc_allowed:
         err += total_osc - max_osc_allowed
     return err
-
 
 def find_parameters_thrust(run_callback, tune='thrust', DEBUG=False, VISUALIZE=False):
     '''
