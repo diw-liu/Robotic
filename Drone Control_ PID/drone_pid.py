@@ -91,9 +91,9 @@ def pid_roll(target_x, drone_x, tau_p=0, tau_d=0, tau_i=0, data:dict() = {}):
 def compute_error(hover_error, max_vel_allowed, drone_max_vel, max_osc_allowed, total_osc):
     err = hover_error
     if max_vel_allowed and drone_max_vel > max_vel_allowed:
-        err += drone_max_vel - max_vel_allowed
+        err += (drone_max_vel - max_vel_allowed) * 1000
     if max_osc_allowed and total_osc > max_osc_allowed:
-        err += total_osc - max_osc_allowed
+        err += (total_osc - max_osc_allowed) * 1000
     return err
 
 def find_parameters_thrust(run_callback, tune='thrust', DEBUG=False, VISUALIZE=False):
@@ -124,7 +124,7 @@ def find_parameters_thrust(run_callback, tune='thrust', DEBUG=False, VISUALIZE=F
     '''
 
     # Initialize a list to contain your gain values that you want to tune
-    params = [0,0,0]
+    params = [2,0,0]
 
     # Create dicts to pass the parameters to run_callback
     thrust_params = {'tau_p': params[0], 'tau_d': params[1], 'tau_i': params[2]}
@@ -139,7 +139,7 @@ def find_parameters_thrust(run_callback, tune='thrust', DEBUG=False, VISUALIZE=F
     best_error = compute_error(*run_callback(thrust_params, roll_params, VISUALIZE=VISUALIZE))
 
     # Implement your code to use twiddle to tune the params and find the best_error
-    dp = {'tau_p': 1, 'tau_d': 1, 'tau_i': 1}
+    dp = {'tau_p': 0.1, 'tau_d': 0.1, 'tau_i': 0.1}
     tolerance = 0.001
 
     while sum(dp.values()) > tolerance:
@@ -190,7 +190,7 @@ def find_parameters_with_int(run_callback, tune='thrust', DEBUG=False, VISUALIZE
     '''
 
         # Initialize a list to contain your gain values that you want to tune
-    params = [0,0,0]
+    params = [2.0,0,0]
 
     # Create dicts to pass the parameters to run_callback
     thrust_params = {'tau_p': params[0], 'tau_d': params[1], 'tau_i': params[2]}
@@ -205,7 +205,7 @@ def find_parameters_with_int(run_callback, tune='thrust', DEBUG=False, VISUALIZE
     best_error = compute_error(*run_callback(thrust_params, roll_params, VISUALIZE=VISUALIZE))
 
     # Implement your code to use twiddle to tune the params and find the best_error
-    dp = {'tau_p': 1, 'tau_d': 1, 'tau_i': 1}
+    dp = {'tau_p': 0.1, 'tau_d': 0.1, 'tau_i': 0.1}
     tolerance = 0.001
 
     while sum(dp.values()) > tolerance:
@@ -255,7 +255,7 @@ def find_parameters_with_roll(run_callback, tune='both', DEBUG=False, VISUALIZE=
 
     '''
     # Initialize a list to contain your gain values that you want to tune
-    params = [0,0,0]
+    params = [2.0,0,0]
 
     # Create dicts to pass the parameters to run_callback
     thrust_params = {'tau_p': params[0], 'tau_d': params[1], 'tau_i': params[2]}
@@ -270,8 +270,8 @@ def find_parameters_with_roll(run_callback, tune='both', DEBUG=False, VISUALIZE=
     best_error = compute_error(*run_callback(thrust_params, roll_params, VISUALIZE=VISUALIZE))
 
     # Implement your code to use twiddle to tune the params and find the best_error
-    thrust_dp = {'tau_p': 1, 'tau_d': 1, 'tau_i': 1}
-    roll_dp = {'tau_p': 1, 'tau_d': 1, 'tau_i': 1}
+    thrust_dp = {'tau_p': 0.1, 'tau_d': 0.1, 'tau_i': 0.1}
+    roll_dp = {'tau_p': 0.1, 'tau_d': 0.1, 'tau_i': 0.1}
 
     tolerance = 0.001
 
