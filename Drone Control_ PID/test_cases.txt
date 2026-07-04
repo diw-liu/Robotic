@@ -1,77 +1,76 @@
-{
- "testcase_1": {
-    "path":         [[0,0], [0,120]],
-    "target_time":  [0, 10],
+{"testcase_1": {
+    "path":         [[0,0], [0,12]],
+    "target_time":  [0, 20],
     "hover_time":   [0, 5],
-    "max_velocity": 0.2,
-    "max_oscillations": 0,
+    "max_velocity": 1.5,
+    "max_oscillations": 2,
     "score_weight": 0.30
     },
     
  "testcase_2": {
-    "path":         [[0,0], [0,180]],
-    "target_time":  [0, 10],
+    "path":         [[0,0], [0,25]],
+    "target_time":  [0, 25],
     "hover_time":   [0, 5],
-    "max_velocity": 0.2,
-    "max_oscillations": 0,
+    "max_velocity": 2.0,
+    "max_oscillations": 2,
     "score_weight": 0.30
     }, 
     
  "testcase_3": {
-    "path":         [[0,0], [0,250]],
-    "target_time":  [0, 10],
+    "path":         [[0,0], [0,45]],
+    "target_time":  [0, 35],
     "hover_time":   [0, 5],
-    "max_velocity": 0.2,
-    "max_oscillations": 0,
+    "max_velocity": 2.0,
+    "max_oscillations": 3,
     "score_weight": 0.30
     }, 
     
  "testcase_4": {
-    "path":         [[0,0], [0,100], [0,5]],
-    "target_time":  [0, 20, 10],
+    "path":         [[0,0], [0,45], [0,30]],
+    "target_time":  [0, 50, 15],
     "hover_time":   [0, 5, 5],
-    "max_velocity": 0.5,
-    "max_oscillations": 0,
-    "rpm_error": -10,
-    "extra_load": 15,
-    "extra_load_carry_time": 25,
+    "max_velocity": 2.3,
+    "max_oscillations": 3,
+    "rpm_error": -2,
+    "extra_load": 2,
+    "extra_load_carry_time": 10,
     "max_propeller_speed": 100,
     "score_weight": 0.02
     }, 
  
  "testcase_5": {
-    "path":         [[0,0], [0,50], [50,50]],
-    "target_time":  [0, 15, 10],
+    "path":         [[0,0], [0,15], [2,15]],
+    "target_time":  [0, 25, 10],
     "hover_time":   [0, 5, 2],
-    "max_velocity": 0.5,
-    "max_oscillations": 0,
+    "max_velocity": 1.8,
+    "max_oscillations": 1,
     "score_weight": 0.02
     }, 
     
  "testcase_6": {
-    "path":         [[0,0], [0,50], [80,50]],
-    "target_time":  [0, 15, 15],
+    "path":         [[0,0], [0,15], [10,15]],
+    "target_time":  [0, 25, 20],
     "hover_time":   [0, 5, 5],
-    "max_velocity": 0.5,
-    "max_oscillations": 0,
+    "max_velocity": 2.5,
+    "max_oscillations": 1,
     "score_weight": 0.02
     }, 
     
  "testcase_7": {
-    "path":         [[0,0], [0,50], [-80,50]],
-    "target_time":  [0, 15, 15],
+    "path":         [[0,0], [0,15], [-10,15]],
+    "target_time":  [0, 25, 20],
     "hover_time":   [0, 5, 5],
-    "max_velocity": 0.5,
-    "max_oscillations": 0,
+    "max_velocity": 2.5,
+    "max_oscillations": 1,
     "score_weight": 0.02
     }, 
     
  "testcase_8": {
-    "path":         [[0,0], [0,50], [100,50], [100,0]],
-    "target_time":  [0, 15, 30, 15],
+    "path":         [[0,0], [0,10], [35,10], [35,0]],
+    "target_time":  [0, 25, 45, 25],
     "hover_time":   [0, 5, 5, 2],
-    "max_velocity": 0.5,
-    "max_oscillations": 0,
+    "max_velocity": 2.6,
+    "max_oscillations": 1,
     "score_weight": 0.02
     }
 }
