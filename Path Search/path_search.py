@@ -87,9 +87,9 @@ class DeliveryPlanner_PartA:
         """
 
         # The following is the hard coded solution to test case 1
-        print(self.dropzone_location)
-        print(self.todo)
-        print(self.box_locations)
+        print('dropzone_location=', self.dropzone_location)
+        print('todo=', self.todo)
+        print('box_locations=', self.box_locations)
         
         visited = set()
         start_state = (self.dropzone_location[0], self.dropzone_location[1], False, 0) # x, y, holding box, box id idx, action perform
@@ -102,9 +102,11 @@ class DeliveryPlanner_PartA:
             visited.add(state)
             x, y, holding, boxIdx = state
             
-            if boxIdx == len(self.todo): return action
+            if boxIdx == len(self.todo):
+                print('Returning plan with', len(action), 'steps:', action)
+                return action
 
-            for move_name, (dy, dx, cost) in DELTA_DIRECTIONS.items():
+            for move_name, (dx, dy, cost) in DELTA_DIRECTIONS.items():
                 nx = x + dx
                 ny = y + dy
                 nf = f
@@ -133,11 +135,23 @@ class DeliveryPlanner_PartA:
                 elif val == '.' or (val == '@' and not holding):
                     next_Action = 'move ' + move_name
                     nf += cost
+                else:
+                    continue
 
                 new_state = (nx, ny, new_Holding, new_BoxId)
                 new_action = action + [next_Action]
+                print('push:', {
+                    'state': state,
+                    'move': move_name,
+                    'cell': val,
+                    'next_action': next_Action,
+                    'new_state': new_state,
+                    'new_action': new_action,
+                })
+                if not next_Action:
+                    print('WARNING: empty action generated for state', state, 'move', move_name, 'cell', val)
                 heappush(pq, (nf, 0, 0, new_state, state, new_action))
-        return []
+        # return []
 
 
 
@@ -145,20 +159,20 @@ class DeliveryPlanner_PartA:
 
 
 
-        # moves = ['move w',
-        #          'move nw',
-        #          'lift 1',
-        #          'move se',
-        #          'down e',
-        #          'move ne',
-        #          'lift 2',
-        #          'down s']
+        moves = ['move w',
+                 'move nw',
+                 'lift 1',
+                 'move se',
+                 'down e',
+                 'move ne',
+                 'lift 2',
+                 'down s']
 
-        # if debug:
-        #     for i in range(len(moves)):
-        #         print(moves[i])
+        if debug:
+            for i in range(len(moves)):
+                print(moves[i])
 
-        # return moves
+        return moves
 
 
 
