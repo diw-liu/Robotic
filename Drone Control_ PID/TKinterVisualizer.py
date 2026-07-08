@@ -19,7 +19,7 @@ import math
 import traceback
 
 # Increase interval variable to decrease the speed of the visualization
-interval = 1   # 0: Fastest, 10: Slow , etc. (values must be > 0)
+interval = 10   # 0: Fastest, 10: Slow , etc. (values must be > 0)
 
 
 class TKinterVisualizer(DroneListener):

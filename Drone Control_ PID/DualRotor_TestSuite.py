@@ -274,31 +274,31 @@ class Part_1_a_TestCase(unittest.TestCase):
         self.run_test(plan, target_y_error = 0.02, target_x_error=0.02, tune="thrust", score_weight=float(plan['score_weight']), test_roll=False)
         print("Test case 3 score: ", self.score)
         
-    # def test_case04(self):
-    #     plan = self.test_cases['testcase_4']
-    #     drone_rpm_error = float(plan.get('rpm_error', 0))
-    #     self.run_test(plan, target_y_error = 0.04, target_x_error=0.04, tune="thrust", test_integral=True, drone_rpm_error = drone_rpm_error, test_roll=False, score_weight=float(plan['score_weight']))
-    #     print("Test case 4 score: ", self.score)
+    def test_case04(self):
+        plan = self.test_cases['testcase_4']
+        drone_rpm_error = float(plan.get('rpm_error', 0))
+        self.run_test(plan, target_y_error = 0.04, target_x_error=0.04, tune="thrust", test_integral=True, drone_rpm_error = drone_rpm_error, test_roll=False, score_weight=float(plan['score_weight']))
+        print("Test case 4 score: ", self.score)
         
-    # def test_case05(self):
-    #     plan = self.test_cases['testcase_5']
-    #     self.run_test(plan, target_y_error = 0.035, target_x_error=0.035, tune="both", score_weight=float(plan['score_weight']))
-    #     print("Test case 5 score: ", self.score)
+    def test_case05(self):
+        plan = self.test_cases['testcase_5']
+        self.run_test(plan, target_y_error = 0.035, target_x_error=0.035, tune="both", score_weight=float(plan['score_weight']))
+        print("Test case 5 score: ", self.score)
         
-    # def test_case06(self):
-    #     plan = self.test_cases['testcase_6']
-    #     self.run_test(plan, target_y_error = 0.04, target_x_error=0.04, tune="both", score_weight=float(plan['score_weight']))
-    #     print("Test case 6 score: ", self.score)
+    def test_case06(self):
+        plan = self.test_cases['testcase_6']
+        self.run_test(plan, target_y_error = 0.04, target_x_error=0.04, tune="both", score_weight=float(plan['score_weight']))
+        print("Test case 6 score: ", self.score)
         
-    # def test_case07(self):
-    #     plan = self.test_cases['testcase_7']
-    #     self.run_test(plan, target_y_error = 0.04, target_x_error=0.04, tune="both", score_weight=float(plan['score_weight']))
-    #     print("Test case 7 score: ", self.score)
+    def test_case07(self):
+        plan = self.test_cases['testcase_7']
+        self.run_test(plan, target_y_error = 0.04, target_x_error=0.04, tune="both", score_weight=float(plan['score_weight']))
+        print("Test case 7 score: ", self.score)
         
-    # def test_case08(self):
-    #     plan = self.test_cases['testcase_8']
-    #     self.run_test(plan, target_y_error = 0.04, target_x_error=0.04, tune="both", score_weight=float(plan['score_weight']))
-    #     print("Test case 8 score: ", self.score)
+    def test_case08(self):
+        plan = self.test_cases['testcase_8']
+        self.run_test(plan, target_y_error = 0.04, target_x_error=0.04, tune="both", score_weight=float(plan['score_weight']))
+        print("Test case 8 score: ", self.score)
         
 
 class PIDTestResult(unittest.TestResult):
