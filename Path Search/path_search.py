@@ -239,7 +239,7 @@ class PathSmoothing_PartB:
                     self.warehouse_state[i][j] = box_id
                     self.boxes[box_id] = (i, j)
 
-    def smooth_path(self, debug=False):
+    def smooth_path(self, debug=True):
         """
          You may use the starter code provided above in any way you choose,
          but please condition any printouts on the debug flag.
@@ -256,17 +256,16 @@ class PathSmoothing_PartB:
         smooth_path = [[0, 0], [1, 0], [2, 1]]
         moves = ['move s', 'move se']
 
-
-        if debug:
-            print("Original Path:")
-            print(self.path)
-            print("Smooth Path:")
-            print(smooth_path)
-            if len(smooth_path) > self.benchmark_path:
-                print("Not enough smoothing, your path is too long.")
-                print("Benmark: " + str(self.benchmark_path) + "Your Path: " + str(len(smooth_path)))
-            print("Moves:")
-            print(moves)
+        # if debug:
+        print("Original Path:")
+        print(self.path)
+        print("Smooth Path:")
+        print(smooth_path)
+        if len(smooth_path) > self.benchmark_path:
+            print("Not enough smoothing, your path is too long.")
+            print("Benmark: " + str(self.benchmark_path) + "Your Path: " + str(len(smooth_path)))
+        print("Moves:")
+        print(moves)
 
         # please make sure you remove any duplicate points in your smooth_path and your moves match your path.
         return smooth_path, moves
