@@ -79,100 +79,91 @@ class DeliveryPlanner_PartA:
         except IndexError:
             return '#'
 
+    def octile_distance(self, p1, p2):
+        dy = abs(p1[0] - p2[0])
+        dx = abs(p1[1] - p2[1])
+        return 2 * (dx + dy) - min(dx, dy)
+
+    def a_star(self, start, holding_box, target_pos):
+        visited = set()
+
+        h0 = self.octile_distance(start, target_pos)
+        g0 = 0
+        f0 = g0 + h0
+        pq = [(f0, g0, h0, start[0], start[1], [])]
+
+        while pq:
+            f, g, h, x, y, action = heappop(pq)
+
+            if (x, y) in visited: continue            
+            visited.add((x, y))
+
+            for move_name, (dx, dy, cost) in DELTA_DIRECTIONS.items():
+                nx = x + dx
+                ny = y + dy
+                ng = g
+
+                val = self.get_cell(nx, ny)
+                next_Action = ''
+                if nx == target_pos[0] and ny == target_pos[1]: 
+                    return (x, y), action
+                elif val == '.' or (val == '@' and not holding_box):
+                    next_Action = 'move ' + move_name
+                    ng += cost
+                else:
+                    continue
+                
+                nh = self.octile_distance((nx, ny), target_pos)
+                nf = ng + nh
+                new_action = action + [next_Action]
+                heappush(pq, (nf, ng, nh, nx, ny, new_action))
+
+        return None, None
+
     def plan_delivery(self, debug=False):
         """
         plan_delivery() is required and will be called by the autograder directly.
         You may not change the function signature for it.
         All print outs must be conditioned on the debug flag.
         """
+        res_actions = []
+        curr_loc = self.dropzone_location
+        for box_id in self.todo:
+            curr_loc, actions = self.a_star(curr_loc, False, self.box_locations[box_id])
+            res_actions.extend(actions)
 
-        # The following is the hard coded solution to test case 1
-        print('dropzone_location=', self.dropzone_location)
-        print('todo=', self.todo)
-        print('box_locations=', self.box_locations)
-        
-        visited = set()
-        start_state = (self.dropzone_location[0], self.dropzone_location[1], False, 0) # x, y, holding box, box id idx, action perform
-        pq = [(0, 0, 0, start_state, None, [])]
+            res_actions.append(f"lift {box_id}")
+            box_x, box_y = self.box_locations[box_id]
+            self.warehouse_viewer[box_x][box_y] = '.'
 
-        while pq:
-            f, g, h, state, parent, action = heappop(pq)
-            if state in visited: continue
-            
-            visited.add(state)
-            x, y, holding, boxIdx = state
-            
-            if boxIdx == len(self.todo):
-                print('Returning plan with', len(action), 'steps:', action)
-                return action
+            curr_loc, actions = self.a_star(curr_loc, True, self.dropzone_location)
+            res_actions.extend(actions)
 
             for move_name, (dx, dy, cost) in DELTA_DIRECTIONS.items():
-                nx = x + dx
-                ny = y + dy
-                nf = f
+                nx = curr_loc[0] + dx
+                ny = curr_loc[1] + dy
+                if self.dropzone_location[0] == nx and self.dropzone_location[1] == ny:
+                    res_actions.append(f"down {move_name}")
+                    break
 
-                val = self.get_cell(nx, ny)
+        if debug: print(res_actions)
 
-                new_Holding = holding
-                new_BoxId = boxIdx
-                next_Action = ''
+        return res_actions
 
-                if val == '#': 
-                    continue
-                elif val == self.todo[boxIdx] and not holding:
-                    next_Action = 'lift ' + self.todo[boxIdx]
-                    new_Holding = not new_Holding
-                    nx = x
-                    ny = y
-                    nf += 4
-                elif val == '@' and holding:
-                    next_Action = 'down ' + move_name
-                    new_Holding = not new_Holding
-                    new_BoxId += 1
-                    nx = x
-                    ny = y
-                    nf += 2
-                elif val == '.' or (val == '@' and not holding):
-                    next_Action = 'move ' + move_name
-                    nf += cost
-                else:
-                    continue
+        # moves = ['move w',
+        #          'move nw',
+        #          'lift 1',
+        #          'move se',
+        #          'down e',
+        #          'move ne',
+        #          'lift 2',
+        #          'down s']
 
-                new_state = (nx, ny, new_Holding, new_BoxId)
-                new_action = action + [next_Action]
-                print('push:', {
-                    'state': state,
-                    'move': move_name,
-                    'cell': val,
-                    'next_action': next_Action,
-                    'new_state': new_state,
-                    'new_action': new_action,
-                })
-                if not next_Action:
-                    print('WARNING: empty action generated for state', state, 'move', move_name, 'cell', val)
-                heappush(pq, (nf, 0, 0, new_state, state, new_action))
-        # return []
+        # if debug:
+        #     for i in range(len(moves)):
+        #         print(moves[i])
 
-
-
-
-
-
-
-        moves = ['move w',
-                 'move nw',
-                 'lift 1',
-                 'move se',
-                 'down e',
-                 'move ne',
-                 'lift 2',
-                 'down s']
-
-        if debug:
-            for i in range(len(moves)):
-                print(moves[i])
-
-        return moves
+        # return moves
 
 
 
