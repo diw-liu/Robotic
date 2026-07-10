@@ -274,6 +274,13 @@ class PathSmoothing_PartB:
             res.append(path[i])
         return res
 
+    def remove_illegal_until_stable(self, path):
+        prev_len = -1
+        while len(path) != prev_len:
+            prev_len = len(path)
+            path = self.remove_illegal(path)
+        return path
+
     def remove_duplicate(self, path):
         res = []
         for point in path:
@@ -359,15 +366,11 @@ class PathSmoothing_PartB:
         for i, j in self.obs:
             obstacles.add((i, j))
 
-        path = self.path
-        while True:
-            new = self.remove_illegal(path)
-            if len(new) == len(path):
-                break
-            path = new
+        path = self.remove_illegal_until_stable(self.path)
 
         smooth_path = self.smoothing(path)
         smooth_path = self.remove_duplicate(smooth_path)
+        smooth_path = self.remove_illegal_until_stable(smooth_path)
 
         i = 0
         while i < len(smooth_path):
@@ -389,15 +392,16 @@ class PathSmoothing_PartB:
 
 
         final_path = self.remove_duplicate(smooth_path)
+        final_path = self.remove_illegal_until_stable(final_path)
         moves = self.get_moves(final_path)
 
         # if debug:
-        print("Original Path:")
-        print(self.path)
-        print("Smooth Path:")
-        print(final_path)
-        print("Moves:")
-        print(moves)
+        # print("Original Path:")
+        # print(self.path)
+        # print("Smooth Path:")
+        # print(final_path)
+        # print("Moves:")
+        # print(moves)
 
         return final_path, moves
 
