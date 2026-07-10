@@ -43,6 +43,11 @@ DELTA_DIRECTIONS = {
     'se': (1, 1, 3),
 }
 
+def octile_distance(p1, p2):
+    dy = abs(p1[0] - p2[0])
+    dx = abs(p1[1] - p2[1])
+    return 2 * (dx + dy) - min(dx, dy)
+
 class DeliveryPlanner_PartA:
     """
     Note: All print outs must be conditioned on the debug parameter.
@@ -79,15 +84,10 @@ class DeliveryPlanner_PartA:
         except IndexError:
             return '#'
 
-    def octile_distance(self, p1, p2):
-        dy = abs(p1[0] - p2[0])
-        dx = abs(p1[1] - p2[1])
-        return 2 * (dx + dy) - min(dx, dy)
-
-    def a_star(self, start, holding_box, target_pos):
+    def a_star(self, start, holding_box, target):
         visited = set()
 
-        h0 = self.octile_distance(start, target_pos)
+        h0 = octile_distance(start, target)
         g0 = 0
         f0 = g0 + h0
         pq = [(f0, g0, h0, start[0], start[1], [])]
@@ -105,7 +105,7 @@ class DeliveryPlanner_PartA:
 
                 val = self.get_cell(nx, ny)
                 next_Action = ''
-                if nx == target_pos[0] and ny == target_pos[1]: 
+                if nx == target[0] and ny == target[1]: 
                     return (x, y), action
                 elif val == '.' or (val == '@' and not holding_box):
                     next_Action = 'move ' + move_name
@@ -113,7 +113,7 @@ class DeliveryPlanner_PartA:
                 else:
                     continue
                 
-                nh = self.octile_distance((nx, ny), target_pos)
+                nh = octile_distance((nx, ny), target)
                 nf = ng + nh
                 new_action = action + [next_Action]
                 heappush(pq, (nf, ng, nh, nx, ny, new_action))
@@ -166,6 +166,24 @@ class DeliveryPlanner_PartA:
         # return moves
 
 
+DELTA_TO_MOVE = {
+    (-1, 0): 'move n',   (1, 0): 'move s',
+    (0, 1): 'move e',    (0, -1): 'move w',
+    (-1, -1): 'move nw', (-1, 1): 'move ne',
+    (1, -1): 'move sw',  (1, 1): 'move se'
+}
+
+ALLOWED_NEXT_DIRS = {
+    'n':  ['nw', 'n', 'ne'],
+    's':  ['sw', 's', 'se'],
+    'e':  ['ne', 'e', 'se'],
+    'w':  ['nw', 'w', 'sw'],
+    'nw': ['w', 'nw', 'n'],
+    'ne': ['n', 'ne', 'e'],
+    'sw': ['w', 'sw', 's'],
+    'se': ['s', 'se', 'e'],
+    None: ['n', 's', 'e', 'w', 'nw', 'ne', 'sw', 'se']
+}
 
 class PathSmoothing_PartB:
     """
@@ -239,6 +257,91 @@ class PathSmoothing_PartB:
                     self.warehouse_state[i][j] = box_id
                     self.boxes[box_id] = (i, j)
 
+    def remove_illegal(self, path):
+        skip = set()
+        res = []
+        for i in range(len(path)):
+            if i in skip:
+                continue
+            if i < len(path) - 2:
+                x, y = path[i]
+                for dx, dy, cost in DELTA_DIRECTIONS.values():
+                    nx = x + dx
+                    ny = y + dy
+                    if nx == path[i + 2][0] and ny == path[i + 2][1]:
+                        skip.add(i + 1)
+                        break
+            res.append(path[i])
+        return res
+
+    def remove_duplicate(self, path):
+        res = []
+        for point in path:
+            int_point = [int(round(point[0])), int(round(point[1]))]
+            if not res or res[-1] != int_point:
+                res.append(int_point)
+        return res
+
+    def get_moves(self, path):
+        moves = []
+        for i in range(len(path) - 1):
+            r1, c1 = path[i]
+            r2, c2 = path[i + 1]
+            dr, dc = r2 - r1, c2 - c1
+            moves.append(DELTA_TO_MOVE[(dr, dc)])
+        return moves
+
+    def smoothing(self, path, alpha=0.03, beta=0.1, tolerance=0.00001):
+        newpath = [[float(point[0]), float(point[1])] for point in path]
+        change = tolerance
+        
+        while change >= tolerance:
+            change = 0.0
+            for i in range(1, len(path) - 1):
+                for j in range(2):
+                    aux = newpath[i][j]
+                    
+                    newpath[i][j] += alpha * (path[i][j] - newpath[i][j])
+                    newpath[i][j] += beta * (newpath[i-1][j] + newpath[i+1][j] - 2.0 * newpath[i][j])
+                    
+                    change += abs(aux - newpath[i][j])
+        return newpath
+
+    def a_star_partB(self, start, target, obstacles):
+        visited = set()
+
+        h0 = octile_distance(start, target)
+        g0 = 0
+        f0 = g0 + h0
+        pq = [(f0, g0, h0, start[0], start[1], None, [list(start)])]
+
+        while pq:
+            f, g, h, x, y, last_dir, path = heappop(pq)
+
+            if (x, y, last_dir) in visited: continue            
+            visited.add((x, y, last_dir))
+
+            if x == target[0] and y == target[1]: 
+                return path
+
+            legal_moves = ALLOWED_NEXT_DIRS[last_dir]
+            for move_name in legal_moves:
+                dx, dy, cost = DELTA_DIRECTIONS[move_name]
+                nx = x + dx
+                ny = y + dy
+                ng = g
+
+                if min(nx, ny) < 0 or nx >= len(self.warehouse_object) or ny >= len(self.warehouse_object[0]) or (nx, ny) in obstacles:
+                    continue
+                
+                ng = g + cost
+                nh = octile_distance((nx, ny), target)
+                nf = ng + nh
+            
+                heappush(pq, (nf, ng, nh, nx, ny, move_name, path + [[nx, ny]]))
+
+        return None, None
+
     def smooth_path(self, debug=True):
         """
          You may use the starter code provided above in any way you choose,
@@ -251,24 +354,52 @@ class PathSmoothing_PartB:
          smooth_path should be a list of integer points
          moves should be a list of strings representing the moves your robot will make to follow the smooth path
         """
+        
+        obstacles = set()
+        for i, j in self.obs:
+            obstacles.add((i, j))
 
-        # hard code solution for TC #1
-        smooth_path = [[0, 0], [1, 0], [2, 1]]
-        moves = ['move s', 'move se']
+        path = self.path
+        while True:
+            new = self.remove_illegal(path)
+            if len(new) == len(path):
+                break
+            path = new
+
+        smooth_path = self.smoothing(path)
+        smooth_path = self.remove_duplicate(smooth_path)
+
+        i = 0
+        while i < len(smooth_path):
+            current_point = tuple(smooth_path[i])
+            
+            if current_point in obstacles:
+
+                start_idx = max(0, i - 2)
+                end_idx = min(len(smooth_path) - 1, i + 2)
+
+                start_repair = smooth_path[start_idx]
+                target_repair = smooth_path[end_idx]
+
+                detour = self.a_star_partB(start_repair, target_repair, obstacles)
+
+                smooth_path = smooth_path[:start_idx] + detour + smooth_path[end_idx + 1:]
+                i = max(0, start_idx)
+            i += 1
+
+
+        final_path = self.remove_duplicate(smooth_path)
+        moves = self.get_moves(final_path)
 
         # if debug:
         print("Original Path:")
         print(self.path)
         print("Smooth Path:")
-        print(smooth_path)
-        if len(smooth_path) > self.benchmark_path:
-            print("Not enough smoothing, your path is too long.")
-            print("Benmark: " + str(self.benchmark_path) + "Your Path: " + str(len(smooth_path)))
+        print(final_path)
         print("Moves:")
         print(moves)
 
-        # please make sure you remove any duplicate points in your smooth_path and your moves match your path.
-        return smooth_path, moves
+        return final_path, moves
 
 
 def who_am_i():
