@@ -31,6 +31,17 @@ if OUTPUT_UNIQUE_FILE_ID:
     file_hash = hashlib.md5(pathlib.Path(__file__).read_bytes()).hexdigest()
     print(f'Unique file ID: {file_hash}')
 
+DELTA_DIRECTIONS = {
+    'n':  (-1, 0, 2),
+    's':  (1, 0, 2),
+    'e':  (0, 1, 2),
+    'w':  (0, -1, 2),
+    'nw': (-1, -1, 3),
+    'ne': (-1, 1, 3),
+    'sw': (1, -1, 3),
+    'se': (1, 1, 3),
+}
+
 class DeliveryPlanner_PartA:
     """
     Note: All print outs must be conditioned on the debug parameter.
@@ -100,6 +111,59 @@ class DeliveryPlanner_PartA:
                     self.warehouse_state[i][j] = box_id
                     self.boxes[box_id] = (i, j)
 
+    def compute_value(self, grid, goal, boxId = -1, debug=False):
+        M, N = len(self.warehouse_cost), len(self.warehouse_cost[0])
+        value = [[float('inf') for col in range(N)] for row in range(M)]
+        policy = [["-1" for col in range(N)] for row in range(M)]
+        
+        change = True
+        while change:
+            change = False
+
+            for x in range(M):
+                for y in range(N):
+                    if goal[0] == x and goal[1] == y:
+                        if value[x][y] > 0:
+                            value[x][y] = 0
+                            change = True
+                    elif grid[x][y] != '#':
+                        for move_name, (dx, dy, cost) in DELTA_DIRECTIONS.items():
+                            x2 = x + dx
+                            y2 = y + dy
+
+                            if min(x2, y2) >= 0 and x2 < M and y2 < N and grid[x2][y2] != "#":
+                                v2 = value[x2][y2] + self.warehouse_cost[x2][y2]
+                                action = f"move {move_name}"
+
+                                if goal[0] == x2 and goal[1] == y2:
+                                    if boxId != -1:
+                                        v2 += 4
+                                        action = f"lift {boxId}"
+                                    else:
+                                        v2 += 2
+                                        action = f"down {move_name}"
+                                else:
+                                    v2 += cost
+
+                                if v2 < value[x][y]:
+                                    change = True
+                                    value[x][y] = v2
+                                    policy[x][y] = action
+
+        if boxId == -1:
+            x, y = self.dropzone
+            M, N = len(grid), len(grid[0])
+            best_v, best_a = float('inf'), '-1'
+            for move_name, (dx, dy, move_cost) in DELTA_DIRECTIONS.items():
+                x2, y2 = x + dx, y + dy
+                if min(x2, y2) >= 0 and x2 < M and y2 < N and grid[x2][y2] != '#':
+                    v2 = move_cost + self.warehouse_cost[x2][y2] + value[x2][y2]
+                    if v2 < best_v:
+                        best_v, best_a = v2, f'move {move_name}'
+            policy[x][y] = best_a
+
+        return policy
+                     
     def generate_policies(self, debug=False):
         """
         generate_policies() is required and will be called by the autograder directly.
@@ -107,23 +171,15 @@ class DeliveryPlanner_PartA:
         All print outs must be conditioned on the debug flag.
         """
 
-        # The following is the hard coded solution to test case 1
-        to_box_policy = [['B', 'lift 1', 'move w'],
-                  ['lift 1', '-1', 'move nw'],
-                  ['move n', 'move nw', 'move n']]
+        grid = self.warehouse_state
+        to_box_policy = []
+        deliver_policy = []
 
-        deliver_policy = [['move e', 'move se', 'move s'],
-                  ['move ne', '-1', 'down s'],
-                  ['move e', 'down e', 'move n']]
-
-        if debug:
-            print("\nTo Box Policy:")
-            for i in range(len(to_box_policy)):
-                print(to_box_policy[i])
-
-            print("\nDeliver Policy:")
-            for i in range(len(deliver_policy)):
-                print(deliver_policy[i])
+        for todo in self.todo:
+            to_box_policy = self.compute_value(grid, self.boxes[todo], todo)
+            gx, gy = self.boxes[todo]
+            to_box_policy[gx][gy] = "B"
+            deliver_policy = self.compute_value(grid, self.dropzone)
 
         return (to_box_policy, deliver_policy)
 
@@ -238,7 +294,7 @@ class DeliveryPlanner_PartB:
 
 def who_am_i():
     # Please specify your GT login ID in the whoami variable (ex: jsmith226).
-    whoami = ''
+    whoami = 'dliu449'
     return whoami
 
 
