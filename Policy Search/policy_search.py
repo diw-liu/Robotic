@@ -32,15 +32,18 @@ if OUTPUT_UNIQUE_FILE_ID:
     print(f'Unique file ID: {file_hash}')
 
 DELTA_DIRECTIONS = {
-    'n':  (-1, 0, 2),
-    's':  (1, 0, 2),
-    'e':  (0, 1, 2),
     'w':  (0, -1, 2),
     'nw': (-1, -1, 3),
+    'n':  (-1, 0, 2),
     'ne': (-1, 1, 3),
-    'sw': (1, -1, 3),
+    'e':  (0, 1, 2),
     'se': (1, 1, 3),
+    's':  (1, 0, 2),
+    'sw': (1, -1, 3),
 }
+
+# Compass order for Part B stochastic outcomes (±1 slanted, ±2 sideways)
+STOCHASTIC_DIRS = ['n', 'nw', 'w', 'sw', 's', 'se', 'e', 'ne']
 
 class DeliveryPlanner_PartA:
     """
@@ -255,6 +258,78 @@ class DeliveryPlanner_PartB:
                     self.warehouse_state[i][j] = box_id
                     self.boxes[box_id] = (i, j)
 
+    def compute_value(self, grid, goal, boxId = -1, debug=False):
+        COLLISION_COST = 100
+        M, N = len(self.warehouse_cost), len(self.warehouse_cost[0])
+        value = [[1e6 for col in range(N)] for row in range(M)]
+        policy = [["-1" for col in range(N)] for row in range(M)]
+        probs = {
+            0: self.stochastic_probabilities['as_intended'],
+            1: self.stochastic_probabilities['slanted'],
+            2: self.stochastic_probabilities['sideways'],
+        }
+
+        change = True
+        while change:
+            change = False
+
+            for x in range(M):
+                for y in range(N):
+                    if goal[0] == x and goal[1] == y:
+                        if value[x][y] > 0:
+                            value[x][y] = 0
+                            change = True
+                        continue
+
+                    if grid[x][y] == '#':
+                        continue
+                    
+                    best_v = float('inf')
+                    best_action = '-1'
+                    for a in range(len(STOCHASTIC_DIRS)):
+                        expected = 0
+                        for i in range(-2, 3):
+                            a2 = STOCHASTIC_DIRS[(a + i) % len(STOCHASTIC_DIRS)]
+                            dx, dy, cost = DELTA_DIRECTIONS[a2]
+                            x2, y2 = x + dx, y + dy
+                            p2 = probs[abs(i)]
+
+                            if min(x2, y2) >= 0 and x2 < M and y2 < N and grid[x2][y2] != "#":
+                                expected += p2 * (cost + self.warehouse_cost[x2][y2] + value[x2][y2])
+                            else:
+                                expected += p2 * (COLLISION_COST + self.warehouse_cost[x][y] + value[x][y])
+
+                        intended_direction = STOCHASTIC_DIRS[a]
+                        dx, dy, _ = DELTA_DIRECTIONS[STOCHASTIC_DIRS[a]]
+                        x2, y2 = x + dx, y + dy
+                        if (x2, y2) == (goal[0], goal[1]):
+                            expected = (4 if boxId != -1 else 2) + self.warehouse_cost[x2][y2] + value[x2][y2]
+                            action = f"lift {boxId}" if boxId != -1 else f"down {intended_direction}"
+                        else:
+                            action = f"move {intended_direction}"
+
+                        if expected < best_v:
+                            best_v = expected
+                            best_action = action
+
+                    if best_v < value[x][y]:
+                        change = True
+                        value[x][y] = best_v
+                        policy[x][y] = best_action
+
+        if boxId == -1:
+            x, y = self.dropzone
+            best_v, best_a = float('inf'), '-1'
+            for move_name, (dx, dy, move_cost) in DELTA_DIRECTIONS.items():
+                x2, y2 = x + dx, y + dy
+                if min(x2, y2) >= 0 and x2 < M and y2 < N and grid[x2][y2] != '#':
+                    v2 = move_cost + self.warehouse_cost[x2][y2] + value[x2][y2]
+                    if v2 < best_v:
+                        best_v, best_a = v2, f'move {move_name}'
+            policy[x][y] = best_a
+
+        return policy
+
     def generate_policies(self, debug=False):
         """
         generate_policies() is required and will be called by the autograder directly.
@@ -262,34 +337,47 @@ class DeliveryPlanner_PartB:
         All print outs must be conditioned on the debug flag.
         """
 
-        # The following is the hard coded solution to test case 1
-        to_box_policy = [
-            ['B', 'lift 1', 'move w'],
-            ['lift 1', -1, 'move nw'],
-            ['move n', 'move nw', 'move n'],
-        ]
+        grid = self.warehouse_state
+        to_box_policy = []
+        deliver_policy = []
 
-        to_zone_policy = [
-            ['move e', 'move se', 'move s'],
-            ['move se', -1, 'down s'],
-            ['move e', 'down e', 'move n'],
-        ]
+        for todo in self.todo:
+            to_box_policy = self.compute_value(grid, self.boxes[todo], todo)
+            gx, gy = self.boxes[todo]
+            to_box_policy[gx][gy] = "B"
+            deliver_policy = self.compute_value(grid, self.dropzone)
 
-        if debug:
-            print("\nTo Box Policy:")
-            for i in range(len(to_box_policy)):
-                print(to_box_policy[i])
+        print(to_box_policy, deliver_policy)
+        return (to_box_policy, deliver_policy, None, None)
 
-            print("\nTo Zone Policy:")
-            for i in range(len(to_zone_policy)):
-                print(to_zone_policy[i])
+        # # The following is the hard coded solution to test case 1
+        # to_box_policy = [
+        #     ['B', 'lift 1', 'move w'],
+        #     ['lift 1', -1, 'move nw'],
+        #     ['move n', 'move nw', 'move n'],
+        # ]
 
-        # For debugging purposes you may wish to return values associated with each policy.
-        # Replace the default values of None with your grid of values below and turn on the
-        # VERBOSE_FLAG in the testing suite.
-        to_box_values = None
-        to_zone_values = None
-        return (to_box_policy, to_zone_policy, to_box_values, to_zone_values)
+        # to_zone_policy = [
+        #     ['move e', 'move se', 'move s'],
+        #     ['move se', -1, 'down s'],
+        #     ['move e', 'down e', 'move n'],
+        # ]
+
+        # if debug:
+        #     print("\nTo Box Policy:")
+        #     for i in range(len(to_box_policy)):
+        #         print(to_box_policy[i])
+
+        #     print("\nTo Zone Policy:")
+        #     for i in range(len(to_zone_policy)):
+        #         print(to_zone_policy[i])
+
+        # # For debugging purposes you may wish to return values associated with each policy.
+        # # Replace the default values of None with your grid of values below and turn on the
+        # # VERBOSE_FLAG in the testing suite.
+        # to_box_values = None
+        # to_zone_values = None
+        # return (to_box_policy, to_zone_policy, to_box_values, to_zone_values)
 
 
 def who_am_i():

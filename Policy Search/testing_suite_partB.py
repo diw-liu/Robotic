@@ -42,7 +42,7 @@ VISUALIZE_FLAG = False
 ########################################################################
 # For debugging set the time limit to a big number (like 600 or more)
 ########################################################################
-TIME_LIMIT = 5  # seconds
+TIME_LIMIT = 100  # seconds
 
 ########################################################################
 # If your debugger does not handle multiprocess debugging very easily
