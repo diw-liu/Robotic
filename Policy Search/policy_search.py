@@ -297,7 +297,7 @@ class DeliveryPlanner_PartB:
                             if min(x2, y2) >= 0 and x2 < M and y2 < N and grid[x2][y2] != "#":
                                 expected += p2 * (cost + self.warehouse_cost[x2][y2] + value[x2][y2])
                             else:
-                                expected += p2 * (COLLISION_COST + self.warehouse_cost[x][y] + value[x][y])
+                                expected += p2 * (cost + COLLISION_COST + value[x][y])
 
                         intended_direction = STOCHASTIC_DIRS[a]
                         dx, dy, _ = DELTA_DIRECTIONS[STOCHASTIC_DIRS[a]]
@@ -347,7 +347,6 @@ class DeliveryPlanner_PartB:
             to_box_policy[gx][gy] = "B"
             deliver_policy = self.compute_value(grid, self.dropzone)
 
-        print(to_box_policy, deliver_policy)
         return (to_box_policy, deliver_policy, None, None)
 
         # # The following is the hard coded solution to test case 1
