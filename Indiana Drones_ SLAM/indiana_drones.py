@@ -67,6 +67,8 @@
 """
 
 from typing import Dict, List
+from rait import matrix
+from math import *
 
 OUTPUT_UNIQUE_FILE_ID = False
 if OUTPUT_UNIQUE_FILE_ID:
@@ -81,7 +83,14 @@ class SLAM:
     def __init__(self):
         """Initialize SLAM components here.
         """
-        # TODO
+        self.measurement_noise = 0.1
+        self.motion_noise = 0.1
+
+        self.orientation = 0.0
+        self.landmark_map = {}
+
+        self.Omega = matrix([[1.0, 0.0],  [0.0, 1.0]])
+        self.Xi = matrix([[0.0], [0.0]])
 
     # Provided Functions
     def get_coordinates(self):
@@ -113,6 +122,35 @@ class SLAM:
 
         """
         # TODO:
+        for landmark_id, measurement in measurements.items():
+            distance = measurement['distance']
+            bearing = measurement['bearing']
+
+            if landmark_id not in self.landmark_map:
+                idx = len(self.landmark_map) * 2 + 2
+                self.landmark_map[landmark_id] = idx
+
+                dim = self.Omega.dimx
+                self.Omega = self.Omega.expand(dim + 2, dim + 2, list(range(dim)), list(range(dim)))
+                self.Xi = self.Xi.expand(dim + 2, 1, list(range(dim)), [0])
+            
+            landmark_idx = self.landmark_map[landmark_id]
+
+            angle = self.orientation + bearing
+            dx = distance * cos(angle)
+            dy = distance * sin(angle)
+
+            for d, change in enumerate([dx, dy]):
+                matrix_position_idx, matrix_landmark_idx = d, landmark_idx + d
+                weight = 1 / ((self.measurement_noise * distance) ^ 2)
+
+                self.Omega[matrix_position_idx, matrix_position_idx] += weight
+                self.Omega[matrix_landmark_idx, matrix_landmark_idx] += weight
+                self.Omega[matrix_position_idx, matrix_landmark_idx] -= weight
+                self.Omega[matrix_landmark_idx, matrix_position_idx] -= weight
+
+                self.Xi[matrix_position_idx, 0] -= change * weight
+                self.Xi[matrix_landmark_idx, 0] += change * weight
 
     def process_movement(self, distance: float, steering: float):
         """
@@ -123,6 +161,10 @@ class SLAM:
             steering: amount to turn in radians
         """
         # TODO:
+        self.orientation = (self.orientation + steering) % (2.0 * pi)
+
+        dx = distance * cos(self.orientation)
+        dy = distance * sin(self.orientation)
 
 
 class IndianaDronesPlanner:
@@ -175,5 +217,5 @@ class IndianaDronesPlanner:
 
 def who_am_i():
     # Please specify your GT login ID in the whoami variable (ex: jsmith226).
-    whoami = ''
+    whoami = 'dliu449'
     return whoami
