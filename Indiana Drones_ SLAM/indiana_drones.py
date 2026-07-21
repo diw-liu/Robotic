@@ -89,8 +89,13 @@ class SLAM:
         self.orientation = 0.0
         self.landmark_map = {}
 
-        self.Omega = matrix([[1.0, 0.0],  [0.0, 1.0]])
-        self.Xi = matrix([[0.0], [0.0]])
+        self.Omega = matrix()
+        self.Omega.zero(2, 2)
+        self.Omega.value[0][0] = 1.0
+        self.Omega.value[1][1] = 1.0
+
+        self.Xi = matrix()
+        self.Xi.zero(2, 1)
 
     # Provided Functions
     def get_coordinates(self):
@@ -109,8 +114,15 @@ class SLAM:
                     }
         """
         # TODO:
+        mu = self.Omega.inverse() * self.Xi
+        coordinates = {
+            'self': (float(mu.value[0][0]), float(mu.value[1][0]))
+        }
 
-        return {}
+        for lm_id, idx in self.landmark_map.items():
+            coordinates[lm_id] = (float(mu.value[idx][0]), float(mu.value[idx + 1][0]))
+
+        return coordinates
 
     def process_measurements(self, measurements: Dict):
         """
@@ -122,6 +134,8 @@ class SLAM:
 
         """
         # TODO:
+        weight = 1.0 / self.motion_noise
+                
         for landmark_id, measurement in measurements.items():
             distance = measurement['distance']
             bearing = measurement['bearing']
@@ -140,17 +154,16 @@ class SLAM:
             dx = distance * cos(angle)
             dy = distance * sin(angle)
 
-            for d, change in enumerate([dx, dy]):
-                matrix_position_idx, matrix_landmark_idx = d, landmark_idx + d
-                weight = 1 / ((self.measurement_noise * distance) ^ 2)
+            for b, change in enumerate([dx, dy]):
+                matrix_position_idx, matrix_landmark_idx = b, landmark_idx + b
 
-                self.Omega[matrix_position_idx, matrix_position_idx] += weight
-                self.Omega[matrix_landmark_idx, matrix_landmark_idx] += weight
-                self.Omega[matrix_position_idx, matrix_landmark_idx] -= weight
-                self.Omega[matrix_landmark_idx, matrix_position_idx] -= weight
+                self.Omega.value[matrix_position_idx][matrix_position_idx] += weight
+                self.Omega.value[matrix_landmark_idx][matrix_landmark_idx] += weight
+                self.Omega.value[matrix_position_idx][matrix_landmark_idx] -= weight
+                self.Omega.value[matrix_landmark_idx][matrix_position_idx] -= weight
 
-                self.Xi[matrix_position_idx, 0] -= change * weight
-                self.Xi[matrix_landmark_idx, 0] += change * weight
+                self.Xi.value[matrix_position_idx][0] -= change * weight
+                self.Xi.value[matrix_landmark_idx][0] += change * weight
 
     def process_movement(self, distance: float, steering: float):
         """
@@ -166,6 +179,30 @@ class SLAM:
         dx = distance * cos(self.orientation)
         dy = distance * sin(self.orientation)
 
+        weight = 1.0 / self.motion_noise
+        dim = self.Omega.dimx
+
+        idxs = [0, 1] + list(range(4, dim + 2))
+        self.Omega = self.Omega.expand(dim + 2, dim + 2, idxs, idxs)
+        self.Xi = self.Xi.expand(dim + 2, 1, idxs, [0])
+
+        for b, d_val in enumerate([dx, dy]):
+            old_p, new_p = b, b + 2
+            self.Omega.value[old_p][old_p] += weight
+            self.Omega.value[new_p][new_p] += weight
+            self.Omega.value[old_p][new_p] -= weight
+            self.Omega.value[new_p][old_p] -= weight
+            self.Xi.value[old_p][0] -= d_val * weight
+            self.Xi.value[new_p][0] += d_val * weight
+
+        rem = list(range(2, dim + 2))
+        A = self.Omega.take([0, 1])          # old-pose block  (Omega[0:2, 0:2])
+        B = self.Omega.take([0, 1], rem)     # coupling block  (Omega[0:2, 2:])
+        Xi_a = self.Xi.take([0, 1], [0])
+
+        A_inv = A.inverse()
+        self.Omega = self.Omega.take(rem) - B.transpose() * A_inv * B
+        self.Xi = self.Xi.take(rem, [0]) - B.transpose() * A_inv * Xi_a
 
 class IndianaDronesPlanner:
     """
