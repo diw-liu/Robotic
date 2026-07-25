@@ -80,11 +80,11 @@ class SLAM:
     """Create a basic SLAM module.
     """
 
-    def __init__(self):
+    def __init__(self, measurement_noise: float = 0.05, motion_noise: float = 0.01):
         """Initialize SLAM components here.
         """
-        self.measurement_noise = 0.1
-        self.motion_noise = 0.1
+        self.measurement_noise = measurement_noise
+        self.motion_noise = motion_noise
 
         self.orientation = 0.0
         self.landmark_map = {}
@@ -134,7 +134,7 @@ class SLAM:
 
         """
         # TODO:
-        weight = 1.0 / self.motion_noise
+        weight = 1.0 / self.measurement_noise
                 
         for landmark_id, measurement in measurements.items():
             distance = measurement['distance']
@@ -187,7 +187,7 @@ class SLAM:
         self.Xi = self.Xi.expand(dim + 2, 1, idxs, [0])
 
         for b, d_val in enumerate([dx, dy]):
-            old_p, new_p = b, b + 2
+            old_p, new_p = b, 2 + b
             self.Omega.value[old_p][old_p] += weight
             self.Omega.value[new_p][new_p] += weight
             self.Omega.value[old_p][new_p] -= weight
@@ -196,13 +196,12 @@ class SLAM:
             self.Xi.value[new_p][0] += d_val * weight
 
         rem = list(range(2, dim + 2))
-        A = self.Omega.take([0, 1])          # old-pose block  (Omega[0:2, 0:2])
-        B = self.Omega.take([0, 1], rem)     # coupling block  (Omega[0:2, 2:])
+        A = self.Omega.take([0, 1], [0, 1])
+        B = self.Omega.take([0, 1], rem)
         Xi_a = self.Xi.take([0, 1], [0])
 
-        A_inv = A.inverse()
-        self.Omega = self.Omega.take(rem) - B.transpose() * A_inv * B
-        self.Xi = self.Xi.take(rem, [0]) - B.transpose() * A_inv * Xi_a
+        self.Omega = self.Omega.take(rem, rem) - B.transpose() * A.inverse() * B
+        self.Xi = self.Xi.take(rem, [0]) - B.transpose() * A.inverse() * Xi_a
 
 class IndianaDronesPlanner:
     """
@@ -218,7 +217,100 @@ class IndianaDronesPlanner:
             max_steering: the max steering angle the drone can turn in a single move in radians.
         """
         # TODO
+        self.max_distance = max_distance
+        self.max_steering = max_steering
+        self.margin = 0.25
+        self.robot = SLAM(0.01, 0.01) 
 
+    def line_circle_intersect(self, first_point, second_point, origin, radius):
+        """ Checks if a line segment between two points intersects a circle of a certain radius and origin
+
+        Args: 
+            first_point : (x,y)
+            second_point : (x,y)
+            origin : (x,y)
+            radius : r
+
+        Returns:
+            intersect : True/False
+        
+        """
+        
+        ###REFERENCE###
+        #https://math.stackexchange.com/questions/275529/check-if-line-intersects-with-circles-perimeter
+        x1, y1 = first_point
+        x2, y2 = second_point
+        
+        ox,oy = origin
+        r = radius
+        x1 -= ox
+        y1 -= oy
+        x2 -= ox
+        y2 -= oy
+        a = (x2 - x1)**2 + (y2 - y1)**2
+        b = 2*(x1*(x2 - x1) + y1*(y2 - y1))
+        c = x1**2 + y1**2 - r**2
+        disc = b**2 - 4*a*c
+
+        if a == 0:
+            if c <= 0:
+                return True
+            else:
+                return False
+        else: 
+
+            if (disc <= 0):
+                return False
+            sqrtdisc = sqrt(disc)
+            t1 = (-b + sqrtdisc)/(2*a)
+            t2 = (-b - sqrtdisc)/(2*a)
+            if((0 < t1 and t1 < 1) or (0 < t2 and t2 < 1)):
+                return True
+            return False
+
+    def check_crash(self, old_position, new_position):
+        for tree in self.tree_locs_on_map:
+            origin = (tree['x'], tree['y'])
+            if self.line_circle_intersect(old_position, new_position, origin,  tree['radius'] + self.margin):
+                return True
+        return False
+
+    def get_radian(self, distance: float, ideal: float, cur_pos: tuple):
+        x, y = cur_pos
+        best_move = None
+        step  = 0.1
+        offset = 0.0
+        while offset <= self.max_steering:
+            for steering in (ideal + offset, ideal - offset):
+                if steering < -self.max_steering or steering > self.max_steering: continue
+
+                new_x = x + distance * cos(self.robot.orientation + steering)
+                new_y = y + distance * sin(self.robot.orientation + steering)
+
+                if not self.check_crash((x, y), (new_x, new_y)):
+                    best_move = (distance, steering)
+                    break
+            if best_move:
+                break
+            offset += step
+        return best_move
+
+    def get_new_position(self, cur_pos: tuple, new_pos: tuple):
+        x, y = cur_pos
+        tx, ty = new_pos
+
+        distance = min(self.max_distance, sqrt((tx - x)**2 + (ty - y)**2))
+        bearing = atan2(ty - y, tx - x)
+        ideal = bearing - self.robot.orientation
+        ideal = ((ideal + pi) % (2*pi)) - pi
+        ideal = max(-self.max_steering, min(self.max_steering, ideal))
+
+        best_move = None
+        while not best_move:
+            best_move = self.get_radian(distance, ideal, cur_pos)
+            distance *= 0.5
+        return best_move
+        
     def next_move(self, measurements: Dict, treasure_location: Dict):
         """Next move based on the current set of measurements.
 
@@ -249,8 +341,30 @@ class IndianaDronesPlanner:
                     }
         """
         # TODO
+        self.robot.process_measurements(measurements)
+        coords = self.robot.get_coordinates()
 
-        return '', {}
+        self.tree_locs_on_map = []
+        for lm_id, m in measurements.items():
+            if lm_id in coords:
+                lx, ly = coords[lm_id]
+                self.tree_locs_on_map.append({
+                    'x': lx,
+                    'y': ly,
+                    'radius': m['radius'],
+                    'type': m['type'],
+                })
+                
+        x, y = coords['self']
+        tx, ty = treasure_location['x'], treasure_location['y']
+        treasure_distance = sqrt((tx - x)**2 + (ty - y)**2)
+
+        if treasure_distance < self.margin * 0.8:
+            return f'extract * {tx} {ty}'
+
+        distance, steering = self.get_new_position((x, y), (tx, ty))
+        self.robot.process_movement(distance, steering)
+        return f'move {distance} {steering}'
 
 def who_am_i():
     # Please specify your GT login ID in the whoami variable (ex: jsmith226).
